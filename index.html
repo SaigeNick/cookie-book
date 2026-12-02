@@ -158,7 +158,7 @@ footer a{color:inherit}
 {
 const T={uk:{c:'Печивки',t:'Скарби',search:'Пошук: назва, стихія, ефект…',filters:'Фільтри',reset:'Скинути все',clear:'скинути',
  rarity:'Рідкість',cls:'Клас',pos:'Позиція',el:'Стихія',tags:'Що вміє скіл',ttype:'Тип',teff:'Ефект',all:'усі обрані',any:'будь-який',
- own:'Колекція',ownAll:'Усі',ownHave:'Є в мене',ownMiss:'Нема',sortR:'За рідкістю',sortN:'За назвою',sortD:'Спершу нові',
+ own:'Колекція',ownAll:'Усі',ownHave:'Є в мене',ownMiss:'Нема',sortR:'Від найрідкісніших',sortRa:'Від звичайних',sortN:'За назвою',sortD:'Спершу нові',sortO:'Спершу старі',sortP:'За позицією (передні → задні)',sortC:'За класом',sortE:'За стихією',sortCd:'За перезарядкою (швидші спершу)',sortT:'Спершу активні',
  found:n=>n+' '+pl(n,['печивка','печивки','печивок']),foundT:n=>n+' '+pl(n,['скарб','скарби','скарбів']),
  none:'Нічого не знайшлося. Спробуй прибрати якийсь фільтр.',mark:'Позначити показані',unmark:'Зняти з показаних',copy:'Скопіювати код',imp:'Імпортувати',
  collNote:'Зберігається тільки в цьому браузері. Щоб перенести на інший пристрій, скопіюй код і встав його там.',impPh:'Встав код колекції',
@@ -168,7 +168,7 @@ const T={uk:{c:'Печивки',t:'Скарби',search:'Пошук: назва,
  close:'Закрити',show:'Показати'},
 en:{c:'Cookies',t:'Treasures',search:'Search: name, element, effect…',filters:'Filters',reset:'Reset all',clear:'clear',
  rarity:'Rarity',cls:'Type',pos:'Position',el:'Element',tags:'Skill effects',ttype:'Kind',teff:'Effect',all:'match all',any:'match any',
- own:'Collection',ownAll:'All',ownHave:'Owned',ownMiss:'Missing',sortR:'By rarity',sortN:'By name',sortD:'Newest first',
+ own:'Collection',ownAll:'All',ownHave:'Owned',ownMiss:'Missing',sortR:'Rarest first',sortRa:'Common first',sortN:'By name',sortD:'Newest first',sortO:'Oldest first',sortP:'By position (front → rear)',sortC:'By type',sortE:'By element',sortCd:'By cooldown (shortest first)',sortT:'Active first',
  found:n=>n+(n==1?' cookie':' cookies'),foundT:n=>n+(n==1?' treasure':' treasures'),
  none:'Nothing matches. Try removing a filter.',mark:'Mark shown as owned',unmark:'Unmark shown',copy:'Copy code',imp:'Import',
  collNote:'Saved only in this browser. To move it to another device, copy the code and paste it there.',impPh:'Paste a collection code',
@@ -194,7 +194,7 @@ const L={
  ty:{active:['Активний','Active'],passive:['Пасивний','Passive']}};
 const TAGORD=['heal','shield','purify','immune','revive','summon','dmgres','debres','hpbuff','atkbuff','elembuff','critbuff','atkspd','cdr','healbuff','stun','freeze','silence','sleep','charm','shackles','taunt','atkdown','defdown','healdown','spddown','cdup','amp','dot','truedmg','dispel'];
 const RORD=['Common','Rare','Epic','Super Epic','Special','Legendary','Dragon','Ancient','Beast','Witch'];
-const RC={Common:'#c9a882',Rare:'#7cc2f0',Epic:'#c98cf0','Super Epic':'#ff7a8f',Special:'#5fd6c4',Legendary:'linear-gradient(135deg,#ffe066,#ffb347 45%,#ff8fd0)',Dragon:'linear-gradient(135deg,#ff9a5a,#e8542f)',Ancient:'linear-gradient(135deg,#fff6d6,#f3d77a)',Beast:'linear-gradient(135deg,#a87bd6,#5b2a8c)',Witch:'linear-gradient(135deg,#7d5aa6,#2e1d45)'};
+const RC={Common:'linear-gradient(160deg,#dcc3a4,#a8876a)',Rare:'linear-gradient(160deg,#8fd0f7,#3d8fd6)',Epic:'linear-gradient(160deg,#ff9cc8,#df4b93)','Super Epic':'linear-gradient(160deg,#d58af0,#8e35c4)',Special:'linear-gradient(160deg,#ffe27a,#f2a91c)',Legendary:'linear-gradient(160deg,#6fc2ff,#4fd8c6 50%,#86e27c)',Dragon:'linear-gradient(160deg,#ff9a6a,#d43c32)',Ancient:'linear-gradient(160deg,#bb8cf5,#6a3ac8)',Beast:'linear-gradient(160deg,#ff6a96,#a8184e)',Witch:'linear-gradient(160deg,#e874d6,#7e2590)'};
 const EC={Fire:'#f2642a',Water:'#2d8ce0',Earth:'#a9743b',Wind:'#59c9a5',Light:'#fff0a8',Darkness:'#5b3f8c',Electricity:'#f2c40c',Ice:'#a8e6fb',Poison:'#8fd14a',Grass:'#2f9a47',Steel:'#98a4b0',Chaos:'#d6336c'};
 const ALIAS={Electricity:'thunder lightning lightening сандер блискавка електрика зевс',Fire:'flame вогонь',Ice:'frost лід',Darkness:'dark темрява',Light:'світло',Steel:'iron сталь залізо',Grass:'плант трава',Earth:'земля',Wind:'вітер',Water:'вода',Poison:'отрута яд',Chaos:'хаос'};
 const IMG='https://static.wikia.nocookie.net/cookierunkingdom/images/';
@@ -267,10 +267,16 @@ function tcard(i){const t=tr();
  return `<article class="card tcard" data-tn="${esc(i.n)}" tabindex="0" role="button" aria-label="${esc(i.n)}"><div class="pic" style="--rc:${RC[i.r]||RC.Epic}">${rbadge(i.r)}${pic(i)}</div>
  <div class="meta"><span class="name">${esc(i.n)}</span><span class="sub">${esc(lab('type',i.type))}${i.cd?`, ${i.cd} ${t.sec}`:''}</span>
  <span class="icons">${i.e.map(e=>icon('e',e)).join('')}${i.t.map(x=>icon('t',x)).join('')}</span></div></article>`}
-function sorted(a){const b=[...a];
- if(S.sort==='name')b.sort((x,y)=>x.n.localeCompare(y.n));
- else if(S.sort==='new')b.sort((x,y)=>y.rel.localeCompare(x.rel)||x.n.localeCompare(y.n));
- else b.sort((x,y)=>RORD.indexOf(y.r)-RORD.indexOf(x.r)||y.rel.localeCompare(x.rel));return b}
+const SORTS={c:[['rarity','sortR'],['rarity-asc','sortRa'],['name','sortN'],['new','sortD'],['old','sortO'],['pos','sortP'],['cls','sortC'],['el','sortE'],['cd','sortCd']],
+ t:[['rarity','sortR'],['rarity-asc','sortRa'],['name','sortN'],['new','sortD'],['old','sortO'],['type','sortT'],['cd','sortCd']]};
+function sorted(a){const b=[...a],ri=x=>RORD.indexOf(x.r),POS=['Front','Middle','Rear'];
+ const tie=(x,y)=>ri(y)-ri(x)||x.n.localeCompare(y.n);
+ const by={rarity:(x,y)=>ri(y)-ri(x)||y.rel.localeCompare(x.rel)||x.n.localeCompare(y.n),'rarity-asc':(x,y)=>ri(x)-ri(y)||x.n.localeCompare(y.n),
+  name:(x,y)=>x.n.localeCompare(y.n),new:(x,y)=>y.rel.localeCompare(x.rel)||tie(x,y),old:(x,y)=>x.rel.localeCompare(y.rel)||tie(x,y),
+  pos:(x,y)=>POS.indexOf(x.p)-POS.indexOf(y.p)||tie(x,y),cls:(x,y)=>(x.c==='BTS')-(y.c==='BTS')||lab('c',x.c).localeCompare(lab('c',y.c))||tie(x,y),
+  el:(x,y)=>(x.e.length?0:1)-(y.e.length?0:1)||lab('e',x.e[0]||'').localeCompare(lab('e',y.e[0]||''))||tie(x,y),
+  cd:(x,y)=>(x.cd??999)-(y.cd??999)||tie(x,y),type:(x,y)=>(x.type==='active'?0:1)-(y.type==='active'?0:1)||(x.cd??999)-(y.cd??999)||tie(x,y)};
+ return b.sort(by[S.sort]||by.rarity)}
 function renderMain(){const t=tr(),items=S.tab==='c'?C:TR;const list=sorted(items.filter(i=>pass(i)));
  $('#count').textContent=S.tab==='c'?t.found(list.length):t.foundT(list.length);
  $('#grid').innerHTML=list.length?list.map(S.tab==='c'?card:tcard).join(''):`<div class="empty">${t.none}</div>`;
@@ -282,13 +288,14 @@ function renderChrome(){const t=tr();document.documentElement.lang=S.lang==='uk'
  document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===S.tab));
  document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===S.lang));
  $('#q').placeholder=t.search;$('#q').value=S.q;
- $('#sort').innerHTML=[['rarity',t.sortR],['name',t.sortN],['new',t.sortD]].map(([v,l])=>`<option value="${v}" ${S.sort===v?'selected':''}>${l}</option>`).join('');
+ if(!SORTS[S.tab].some(([v])=>v===S.sort))S.sort='rarity';
+ $('#sort').innerHTML=SORTS[S.tab].map(([v,k])=>`<option value="${v}" ${S.sort===v?'selected':''}>${t[k]}</option>`).join('');
  $('#foot').innerHTML=t.foot}
 function saveURL(){try{const p=new URLSearchParams();if(S.tab!=='c')p.set('tab',S.tab);if(S.q)p.set('q',S.q);
  for(const[g,s]of Object.entries(S.f))if(s.size)p.set(g,[...s].join(','));if(S.mode!=='all')p.set('m',S.mode);if(S.own!=='all')p.set('own',S.own);if(S.sort!=='rarity')p.set('sort',S.sort);
  const qs=p.toString();history.replaceState(null,'',location.pathname+(qs?'?'+qs:''))}catch(e){}}
 function loadURL(){try{const p=new URLSearchParams(location.search);S.tab=p.get('tab')==='t'?'t':'c';S.q=p.get('q')||'';S.mode=p.get('m')==='any'?'any':'all';
- S.own=['have','miss'].includes(p.get('own'))?p.get('own'):'all';S.sort=['name','new'].includes(p.get('sort'))?p.get('sort'):'rarity';
+ S.own=['have','miss'].includes(p.get('own'))?p.get('own'):'all';S.sort=p.get('sort')||'rarity';
  for(const[g]of[...G.c,...G.t]){const v=p.get(g);if(v)S.f[g]=new Set(v.split(','))}}catch(e){}}
 function render(){renderChrome();renderSide();renderMain();saveURL()}
 function update(){renderSide();renderMain();saveURL()}
