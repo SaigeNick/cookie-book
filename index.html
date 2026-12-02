@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cookie Book</title>
+<meta name="description" content="Каталог печивок і скарбів CookieRun: Kingdom з фільтрами за рідкістю, класом, позицією, стихією та ефектами скілів.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a cheerful in-game menu that still behaves like a precise filter tool
+   IDEA: the kingdom's cookie album: biscuit panels, cocoa outlines, jelly-coloured rarity frames
+   PICTURE: the grid of cookie portraits itself, framed like in-game cards
+   COLOUR and TYPE: sky-blue ground, biscuit panels, cocoa ink, jelly pink accent; Rubik throughout
+   LAYOUT: biscuit header band, sticky filter column on the left (sheet on phones), card grid on the right */
+:root{color-scheme:light dark;
+--bg:light-dark(#bfe4f7,#151a2b);--panel:light-dark(#fde6bd,#2d2219);--panel2:light-dark(#f7d49a,#3a2b1f);
+--ink:light-dark(#3e2210,#fbe7c4);--soft:light-dark(#7a5232,#c9a982);--line:light-dark(#3e2210,#0c0805);
+--pink:#ff5c8a;--gold:#ffc233;--mint:#3fbf8f;--card:light-dark(#fff7e8,#241b14)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Rubik,system-ui,sans-serif;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+.top{background:var(--panel);border-bottom:4px solid var(--line);position:sticky;top:0;z-index:20}
+.top .in{max-width:1400px;margin:auto;display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;padding:10px max(3vw,14px)}
+.logo{font-weight:900;font-size:clamp(26px,3vw,34px);line-height:1;letter-spacing:.5px;color:var(--gold);
+ -webkit-text-stroke:2px var(--line);paint-order:stroke fill;text-shadow:0 3px 0 var(--line);margin:0;white-space:nowrap}
+.tabs{display:flex;gap:6px}
+.tab,.btn,.chip,.seg button{border:2.5px solid var(--line);border-radius:12px;background:var(--card);cursor:pointer;font-weight:700;
+ box-shadow:0 3px 0 var(--line);transition:transform .08s}
+.tab{padding:8px 16px;min-height:44px}
+.tab[aria-selected=true]{background:var(--pink);color:#fff}
+.tab:active,.btn:active,.chip:active{transform:translateY(2px);box-shadow:0 1px 0 var(--line)}
+.sp{flex:1}
+.btn{padding:8px 14px;min-height:44px}
+.lang{display:flex;gap:4px}
+.lang button{min-width:48px}
+.lang button[aria-pressed=true]{background:var(--gold)}
+.wrap{max-width:1400px;margin:auto;display:grid;grid-template-columns:300px minmax(0,1fr);gap:24px;padding:20px max(3vw,14px) 40px}
+aside{position:sticky;top:92px;align-self:start;max-height:calc(100vh - 110px);overflow:auto;background:var(--panel);
+ border:3px solid var(--line);border-radius:18px;box-shadow:0 5px 0 var(--line);padding:14px 14px 18px}
+.fg{border:0;margin:0 0 14px;padding:0}
+.fg legend{font-weight:900;font-size:15px;margin-bottom:6px;padding:0;display:flex;justify-content:space-between;width:100%}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{padding:5px 10px;font-size:14px;min-height:36px;display:inline-flex;align-items:center;gap:6px;box-shadow:0 2px 0 var(--line);border-width:2px;border-radius:10px}
+.chip .n{font-weight:500;color:var(--soft);font-size:12px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--panel)}
+.chip[aria-pressed=true] .n{color:var(--gold)}
+.chip:disabled{opacity:.35;cursor:default;box-shadow:none}
+.dot{width:12px;height:12px;border-radius:50%;border:2px solid var(--line);flex:none}
+.seg{display:flex;gap:4px}.seg button{flex:1;padding:6px 8px;font-size:14px;min-height:38px;box-shadow:0 2px 0 var(--line);border-width:2px}
+.seg button[aria-pressed=true]{background:var(--mint);color:#fff}
+.mini{font-size:12px;font-weight:500;color:var(--soft);background:none;border:0;cursor:pointer;text-decoration:underline;padding:0}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:16px}
+.search{flex:1 1 260px;display:flex;align-items:center;background:var(--card);border:3px solid var(--line);border-radius:14px;box-shadow:0 3px 0 var(--line);padding:0 12px}
+.search input{flex:1;border:0;background:none;padding:10px 6px;font-size:16px;outline:none}
+.count{font-weight:900;font-size:18px;white-space:nowrap}
+select{border:2.5px solid var(--line);border-radius:12px;background:var(--card);padding:8px 10px;min-height:44px;font-weight:700}
+.active{display:flex;flex-wrap:wrap;gap:6px;margin:-6px 0 14px}
+.active button{border:2px solid var(--line);border-radius:999px;background:var(--gold);color:#3e2210;font-weight:700;font-size:13px;padding:3px 10px;cursor:pointer}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px}
+.card{position:relative;background:var(--card);border:3px solid var(--line);border-radius:18px;box-shadow:0 5px 0 var(--line);
+ cursor:pointer;text-align:left;padding:0;display:flex;flex-direction:column;overflow:hidden}
+.card:hover{transform:translateY(-2px)}
+.pic{aspect-ratio:1;background:var(--rc);display:grid;place-items:center;border-bottom:3px solid var(--line);position:relative}
+.pic::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 35%,rgb(255 255 255/.55),transparent 65%)}
+.pic img{width:82%;height:82%;object-fit:contain;position:absolute;inset:9%;z-index:1;opacity:0;filter:drop-shadow(0 3px 0 rgb(0 0 0/.25))}
+.ph{width:70%;aspect-ratio:1;border-radius:50%;background:#e9b872;border:3px solid var(--line);display:grid;place-items:center;font-weight:900;font-size:28px;color:#3e2210;position:relative;z-index:1;
+ box-shadow:inset -6px -8px 0 rgb(0 0 0/.12)}
+.rb{position:absolute;left:8px;top:8px;z-index:2;font-size:11px;font-weight:900;color:#fff;background:var(--line);border-radius:8px;padding:2px 7px}
+.own{position:absolute;right:6px;top:6px;z-index:3;width:36px;height:36px;border-radius:50%;border:2.5px solid var(--line);background:var(--card);
+ display:grid;place-items:center;cursor:pointer;box-shadow:0 2px 0 var(--line)}
+.own svg{width:18px;height:18px;opacity:.25}
+.own[aria-pressed=true]{background:var(--mint)}.own[aria-pressed=true] svg{opacity:1;color:#fff}
+.meta{padding:8px 10px 10px;display:flex;flex-direction:column;gap:4px;flex:1}
+.name{font-weight:700;font-size:15px;line-height:1.2}
+.sub{font-size:12.5px;color:var(--soft);display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.els{display:flex;gap:3px}
+.card.miss .pic{filter:saturate(.25) brightness(.9)}
+.empty{grid-column:1/-1;background:var(--panel);border:3px dashed var(--line);border-radius:18px;padding:30px;text-align:center}
+.tcard .pic{aspect-ratio:auto;height:110px}
+.tcard .pic img{width:auto;height:84%;inset:8% 0;margin:auto}
+.tcard .ph{width:auto;height:76%}
+.tdesc{font-size:13px;line-height:1.4;color:var(--ink)}
+.coll{margin-top:6px;border-top:2.5px dashed var(--line);padding-top:12px}
+.coll p{font-size:13px;color:var(--soft);margin:4px 0 8px}
+.coll .row{display:flex;flex-wrap:wrap;gap:6px}
+.coll .btn{font-size:13px;min-height:36px;padding:5px 10px;box-shadow:0 2px 0 var(--line);border-width:2px}
+textarea{width:100%;border:2px solid var(--line);border-radius:10px;background:var(--card);padding:8px;font-size:14px;margin-top:8px;resize:vertical}
+dialog{max-height:90vh;overflow:auto;border:4px solid var(--line);border-radius:22px;background:var(--panel);color:var(--ink);padding:0;width:min(640px,94vw);box-shadow:0 8px 0 var(--line)}
+dialog::backdrop{background:rgb(20 10 5/.55)}
+.dh{display:grid;grid-template-columns:170px minmax(0,1fr);gap:18px;padding:20px;align-items:center}
+.dh .pic{border:3px solid var(--line);border-radius:18px}
+.dh h2{margin:0 0 8px;padding-right:40px;font-size:clamp(24px,4vw,32px);line-height:1.05;font-weight:900}
+.facts{display:flex;flex-wrap:wrap;gap:6px}
+.fact{border:2px solid var(--line);border-radius:10px;padding:3px 9px;font-size:13px;font-weight:700;background:var(--card);display:inline-flex;gap:5px;align-items:center}
+.db{padding:0 20px 20px}
+.db h3{margin:12px 0 4px;font-size:17px}
+.db p{margin:4px 0;white-space:pre-line;font-size:15px}
+.note{font-size:12.5px;color:var(--soft)}
+.x{position:absolute;right:12px;top:12px;width:44px;height:44px;border-radius:50%;border:2.5px solid var(--line);background:var(--card);font-size:22px;font-weight:900;cursor:pointer;box-shadow:0 2px 0 var(--line)}
+footer{max-width:1400px;margin:auto;padding:0 max(3vw,14px) 30px;font-size:13px;color:var(--soft)}
+footer a{color:inherit}
+.fbtn{display:none}.showbtn{display:none}
+@media(max-width:900px){
+ .wrap{grid-template-columns:minmax(0,1fr)}
+ aside{position:fixed;inset:auto 0 0 0;top:auto;max-height:82vh;border-radius:22px 22px 0 0;z-index:40;transform:translateY(105%);transition:transform .2s;box-shadow:0 -4px 0 var(--line)}
+ aside.open{transform:none}
+ .fbtn{display:inline-flex}
+ .showbtn{display:block;position:sticky;bottom:0;width:100%;margin-top:10px;background:var(--pink);color:#fff}
+ .shade{position:fixed;inset:0;background:rgb(20 10 5/.45);z-index:35}
+ .grid{grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:12px}
+}
+@media(max-width:600px){.dh{grid-template-columns:110px minmax(0,1fr)}.logo{font-size:26px}.top .in{gap:8px 12px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+ <h1 class="logo">Cookie Book</h1>
+ <div class="tabs" role="tablist">
+  <button class="tab" role="tab" id="tab-c" aria-selected="true" data-tab="c"></button>
+  <button class="tab" role="tab" id="tab-t" aria-selected="false" data-tab="t"></button>
+ </div>
+ <span class="sp"></span>
+ <div class="lang"><button class="btn" data-lang="uk">UA</button><button class="btn" data-lang="en">EN</button></div>
+</div></header>
+<div class="wrap">
+ <aside id="side" aria-label="Filters"></aside>
+ <main>
+  <div class="bar">
+   <label class="search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+    <input id="q" type="search" autocomplete="off"></label>
+   <button class="btn fbtn" id="fbtn"></button>
+   <select id="sort"></select>
+   <span class="count" id="count"></span>
+  </div>
+  <div class="active" id="active"></div>
+  <div class="grid" id="grid"></div>
+ </main>
+</div>
+<footer id="foot"></footer>
+<dialog id="dlg"></dialog>
+<script>
+{
+const T={uk:{c:'Печивки',t:'Скарби',search:'Пошук: назва, стихія, ефект…',filters:'Фільтри',reset:'Скинути все',clear:'скинути',
+ rarity:'Рідкість',cls:'Клас',pos:'Позиція',el:'Стихія',tags:'Що вміє скіл',ttype:'Тип',teff:'Ефект',all:'усі обрані',any:'будь-який',
+ own:'Колекція',ownAll:'Усі',ownHave:'Є в мене',ownMiss:'Нема',sortR:'За рідкістю',sortN:'За назвою',sortD:'Спершу нові',
+ found:n=>n+' '+pl(n,['печивка','печивки','печивок']),foundT:n=>n+' '+pl(n,['скарб','скарби','скарбів']),
+ none:'Нічого не знайшлося. Спробуй прибрати якийсь фільтр.',mark:'Позначити показані',unmark:'Зняти з показаних',copy:'Скопіювати код',imp:'Імпортувати',
+ collNote:'Зберігається тільки в цьому браузері. Щоб перенести на інший пристрій, скопіюй код і встав його там.',impPh:'Встав код колекції',
+ copied:'Код скопійовано',imported:n=>'Імпортовано: '+n,have:'є в колекції',addOwn:'Позначити, що є',skill:'Скіл',cd:'Перезарядка',sec:'с',rel:'Вийшла',
+ enNote:'Опис скілу англійською, як у грі.',wiki:'Сторінка на вікі',active:'Активний',passive:'Пасивний',lv:'Рівень 1 → макс.',noDesc:'Опису поки немає на вікі.',
+ foot:'Фан-сайт, не пов’язаний з Devsisters. CookieRun: Kingdom і всі зображення належать Devsisters Corp. Картинки завантажуються з <a href="https://cookierunkingdom.fandom.com" target="_blank" rel="noopener">CookieRun: Kingdom Wiki</a>. Дані зі гри версії 7.11.',
+ close:'Закрити',show:'Показати'},
+en:{c:'Cookies',t:'Treasures',search:'Search: name, element, effect…',filters:'Filters',reset:'Reset all',clear:'clear',
+ rarity:'Rarity',cls:'Type',pos:'Position',el:'Element',tags:'Skill effects',ttype:'Kind',teff:'Effect',all:'match all',any:'match any',
+ own:'Collection',ownAll:'All',ownHave:'Owned',ownMiss:'Missing',sortR:'By rarity',sortN:'By name',sortD:'Newest first',
+ found:n=>n+(n==1?' cookie':' cookies'),foundT:n=>n+(n==1?' treasure':' treasures'),
+ none:'Nothing matches. Try removing a filter.',mark:'Mark shown as owned',unmark:'Unmark shown',copy:'Copy code',imp:'Import',
+ collNote:'Saved only in this browser. To move it to another device, copy the code and paste it there.',impPh:'Paste a collection code',
+ copied:'Code copied',imported:n=>'Imported: '+n,have:'in collection',addOwn:'Mark as owned',skill:'Skill',cd:'Cooldown',sec:'s',rel:'Released',
+ enNote:'',wiki:'Wiki page',active:'Active',passive:'Passive',lv:'Level 1 → max',noDesc:'No description on the wiki yet.',
+ foot:'Fan site, not affiliated with Devsisters. CookieRun: Kingdom and all images belong to Devsisters Corp. Images load from the <a href="https://cookierunkingdom.fandom.com" target="_blank" rel="noopener">CookieRun: Kingdom Wiki</a>. Data from game version 7.11.',
+ close:'Close',show:'Show'}};
+function pl(n,f){const a=n%10,b=n%100;return a==1&&b!=11?f[0]:a>=2&&a<=4&&(b<10||b>=20)?f[1]:f[2]}
+const L={
+ r:{Common:'Звичайна',Rare:'Рідкісна',Epic:'Епічна','Super Epic':'Суперепічна',Special:'Особлива',Legendary:'Легендарна',Dragon:'Драконяча',Ancient:'Давня',Beast:'Звір',Witch:'Відьма'},
+ c:{Charge:'Натиск',Defense:'Захист',Magic:'Магія',Ambush:'Засідка',Healing:'Лікування',Ranged:'Дальній бій',Bomber:'Підривник',Support:'Підтримка',BTS:'BTS'},
+ p:{Front:'Передній',Middle:'Середній',Rear:'Задній'},
+ e:{Fire:'Вогонь',Water:'Вода',Earth:'Земля',Wind:'Вітер',Light:'Світло',Darkness:'Темрява',Electricity:'Блискавка',Ice:'Лід',Poison:'Отрута',Grass:'Трава',Steel:'Сталь',Chaos:'Хаос'},
+ t:{heal:['Лікує союзників','Heals allies'],shield:['Щит союзникам','Shields allies'],purify:['Очищення дебафів','Purify'],immune:['Імунітет','Immunity'],revive:['Воскресіння','Revive'],
+  summon:['Призиває істот','Summons'],dmgres:['Опір шкоді','DMG Resist buff'],atkbuff:['Баф атаки','ATK buff'],elembuff:['Баф стихійної шкоди','Element DMG buff'],critbuff:['Баф криту','CRIT buff'],
+  atkspd:['Баф швидкості атаки','ATK SPD buff'],hpbuff:['Баф макс. HP','Max HP buff'],cdr:['Швидша перезарядка','Cooldown reduction'],healbuff:['Посилення лікування','Healing buff'],debres:['Опір дебафам','Debuff Resist buff'],
+  stun:['Оглушення','Stun'],freeze:['Заморозка','Freeze'],silence:['Безмовність','Silence'],sleep:['Сон','Sleep'],charm:['Зачарування','Charm'],shackles:['Кайдани','Shackles'],taunt:['Провокація','Taunt'],
+  atkdown:['Зниження атаки','ATK down'],defdown:['Зниження захисту','DEF down'],healdown:['Зниження лікування','Healing down'],spddown:['Сповільнення','Slow'],cdup:['Довша перезарядка ворогам','Enemy cooldown up'],
+  amp:['Посилення дебафів','Amplify debuffs'],dot:['Періодична шкода','DoT (Poison, Burn, Zap…)'],truedmg:['Чиста шкода','True DMG'],dispel:['Зняття бафів ворогів','Dispel buffs']},
+ tt:{heal:['Лікування','Healing'],shield:['Щит','HP Shield'],purify:['Очищення','Purify'],revive:['Воскресіння','Revive'],invuln:['Невразливість','Invulnerability'],atk:['Атака','ATK'],crit:['Крит','CRIT'],
+  atkspd:['Швидкість атаки','ATK SPD'],cdr:['Перезарядка','Cooldown'],def:['Захист і опір','DEF & Resist'],hp:['Макс. HP','Max HP'],debuff:['Дебафи ворогам','Enemy debuffs'],cc:['Контроль','Crowd control'],
+  dmg:['Шкода','Damage'],dispel:['Зняття бафів','Dispel'],coins:['Монети','Coins'],summon:['Для призваних','Summons']},
+ ty:{active:['Активний','Active'],passive:['Пасивний','Passive']}};
+const TAGORD=['heal','shield','purify','immune','revive','summon','dmgres','debres','hpbuff','atkbuff','elembuff','critbuff','atkspd','cdr','healbuff','stun','freeze','silence','sleep','charm','shackles','taunt','atkdown','defdown','healdown','spddown','cdup','amp','dot','truedmg','dispel'];
+const RORD=['Common','Rare','Epic','Super Epic','Special','Legendary','Dragon','Ancient','Beast','Witch'];
+const RC={Common:'#c9a882',Rare:'#7cc2f0',Epic:'#c98cf0','Super Epic':'#ff7a8f',Special:'#5fd6c4',Legendary:'linear-gradient(135deg,#ffe066,#ffb347 45%,#ff8fd0)',Dragon:'linear-gradient(135deg,#ff9a5a,#e8542f)',Ancient:'linear-gradient(135deg,#fff6d6,#f3d77a)',Beast:'linear-gradient(135deg,#a87bd6,#5b2a8c)',Witch:'linear-gradient(135deg,#7d5aa6,#2e1d45)'};
+const EC={Fire:'#f2642a',Water:'#2d8ce0',Earth:'#a9743b',Wind:'#59c9a5',Light:'#fff0a8',Darkness:'#5b3f8c',Electricity:'#f2c40c',Ice:'#a8e6fb',Poison:'#8fd14a',Grass:'#2f9a47',Steel:'#98a4b0',Chaos:'#d6336c'};
+const ALIAS={Electricity:'thunder lightning lightening сандер блискавка електрика зевс',Fire:'flame вогонь',Ice:'frost лід',Darkness:'dark темрява',Light:'світло',Steel:'iron сталь залізо',Grass:'плант трава',Earth:'земля',Wind:'вітер',Water:'вода',Poison:'отрута яд',Chaos:'хаос'};
+const IMG='https://static.wikia.nocookie.net/cookierunkingdom/images/';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=s=>document.querySelector(s);
+const store={get(k,d){try{const v=localStorage.getItem('cb.'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('cb.'+k,JSON.stringify(v))}catch(e){}}};
+let C=[],TR=[];
+const S={tab:'c',q:'',lang:store.get('lang','uk'),f:{},mode:'all',own:'all',sort:'rarity',owned:new Set(store.get('owned',[]))};
+const G={c:[['r','rarity'],['c','cls'],['p','pos'],['e','el'],['t','tags']],t:[['r','rarity'],['type','ttype'],['e','el'],['t','teff']]};
+const tr=()=>T[S.lang];
+const li=S.lang==='uk'?0:1;
+function lab(g,v){const uk=S.lang==='uk';
+ if(g==='t')return S.tab==='c'?L.t[v][uk?0:1]:L.tt[v][uk?0:1];
+ if(g==='type')return L.ty[v][uk?0:1];
+ return uk&&L[g]&&L[g][v]?L[g][v]:v}
+function vals(it,g){const v=it[g];return Array.isArray(v)?v:v==null?[]:[v]}
+function searchText(it){
+ if(it._s)return it._s;
+ const parts=[it.n,it.s||'',it.d||''];
+ for(const[g]of G[S.tab==='c'&&it.p?'c':'t'])for(const v of vals(it,g)){parts.push(v);if(L[g]&&L[g][v])parts.push(L[g][v]);
+  if(g==='t'){const m=(it.p?L.t:L.tt)[v];if(m)parts.push(m[0],m[1])}if(g==='e'&&ALIAS[v])parts.push(ALIAS[v])}
+ return it._s=parts.join(' ').toLowerCase()}
+function pass(it,skip){
+ for(const[g]of G[S.tab]){if(g===skip)continue;const sel=S.f[g];if(!sel||!sel.size)continue;const v=vals(it,g);
+  if(g==='t'&&S.mode==='all'){for(const x of sel)if(!v.includes(x))return false}
+  else if(!v.some(x=>sel.has(x)))return false}
+ if(S.tab==='c'&&skip!=='own'){if(S.own==='have'&&!S.owned.has(it.id))return false;if(S.own==='miss'&&S.owned.has(it.id))return false}
+ if(S.q){const s=searchText(it);for(const w of S.q.toLowerCase().split(/\s+/).filter(Boolean))if(!s.includes(w))return false}
+ return true}
+function options(g){const items=S.tab==='c'?C:TR;const set=new Set();items.forEach(i=>vals(i,g).forEach(v=>set.add(v)));let a=[...set];
+ if(g==='r')a.sort((x,y)=>RORD.indexOf(x)-RORD.indexOf(y));else if(g==='t'&&S.tab==='c')a.sort((x,y)=>TAGORD.indexOf(x)-TAGORD.indexOf(y));
+ else if(g==='p')a=['Front','Middle','Rear'];else a.sort((x,y)=>lab(g,x).localeCompare(lab(g,y)));return a}
+function renderSide(){const t=tr(),items=S.tab==='c'?C:TR;let h='';
+ for(const[g,k]of G[S.tab]){const sel=S.f[g]||new Set();const base=items.filter(i=>pass(i,g));
+  h+=`<fieldset class="fg"><legend><span>${t[k]}</span>${sel.size?`<button class="mini" data-clr="${g}">${t.clear}</button>`:''}</legend>`;
+  if(g==='t'&&S.tab==='c')h+=`<div class="seg" style="margin-bottom:8px"><button data-mode="all" aria-pressed="${S.mode==='all'}">${t.all}</button><button data-mode="any" aria-pressed="${S.mode==='any'}">${t.any}</button></div>`;
+  h+='<div class="chips">';
+  for(const v of options(g)){const n=base.filter(i=>vals(i,g).includes(v)).length;const on=sel.has(v);
+   const dot=g==='e'?`<span class="dot" style="background:${EC[v]}"></span>`:g==='r'?`<span class="dot" style="background:${RC[v]}"></span>`:'';
+   h+=`<button class="chip" data-g="${g}" data-v="${esc(v)}" aria-pressed="${on}" ${!n&&!on?'disabled':''} title="${esc(v)}">${dot}${esc(lab(g,v))}<span class="n">${n}</span></button>`}
+  h+='</div></fieldset>'}
+ if(S.tab==='c'){h+=`<fieldset class="fg"><legend>${t.own}</legend><div class="seg"><button data-own="all" aria-pressed="${S.own==='all'}">${t.ownAll}</button><button data-own="have" aria-pressed="${S.own==='have'}">${t.ownHave} (${S.owned.size})</button><button data-own="miss" aria-pressed="${S.own==='miss'}">${t.ownMiss}</button></div>
+  <div class="coll"><div class="row"><button class="btn" id="markAll">${t.mark}</button><button class="btn" id="unmarkAll">${t.unmark}</button><button class="btn" id="copyCode">${t.copy}</button></div>
+  <p>${t.collNote}</p><textarea id="code" rows="2" placeholder="${t.impPh}"></textarea><div class="row" style="margin-top:6px"><button class="btn" id="impCode">${t.imp}</button><span class="note" id="collMsg" role="status"></span></div></div></fieldset>`}
+ h+=`<button class="btn" id="resetAll" style="width:100%">${t.reset}</button><button class="btn showbtn" id="showRes">${t.show}: ${items.filter(i=>pass(i)).length}</button>`;
+ $('#side').innerHTML=h}
+function card(i){const t=tr(),own=S.owned.has(i.id);
+ return `<article class="card" data-id="${i.id}" tabindex="0" role="button" aria-label="${esc(i.n)}">
+ <div class="pic" style="--rc:${RC[i.r]}"><span class="rb">${esc(lab('r',i.r))}</span>
+ <button class="own" data-own-id="${i.id}" aria-pressed="${own}" title="${own?t.have:t.addOwn}" aria-label="${own?t.have:t.addOwn}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></button>
+ ${pic(i)}</div>
+ <div class="meta"><span class="name">${esc(i.n)}</span><span class="sub">${esc(lab('c',i.c))}, ${esc(lab('p',i.p).toLowerCase())}</span>
+ ${i.e.length?`<span class="els">${i.e.map(e=>`<span class="dot" style="background:${EC[e]}" title="${esc(lab('e',e))}"></span>`).join('')}</span>`:''}</div></article>`}
+function pic(i){const ini=esc(i.n.replace(/ Cookie.*/,'').split(/[\s-]+/).map(w=>w[0]).join('').slice(0,2));
+ return `<span class="ph">${ini}</span>`+(i.img?`<img src="${IMG+i.img}/revision/latest/scale-to-width-down/200" alt="" loading="lazy" referrerpolicy="no-referrer" onload="this.style.opacity=1;this.previousElementSibling.remove()" onerror="this.remove()">`:'')}
+function tcard(i){const t=tr();
+ return `<article class="card tcard" data-tn="${esc(i.n)}" tabindex="0" role="button" aria-label="${esc(i.n)}"><div class="pic" style="--rc:${RC[i.r]||RC.Epic}"><span class="rb">${esc(lab('r',i.r))}</span>${pic(i)}</div>
+ <div class="meta"><span class="name">${esc(i.n)}</span><span class="sub">${esc(lab('type',i.type))}${i.cd?`, ${i.cd} ${t.sec}`:''}</span>
+ ${i.e.length?`<span class="els">${i.e.map(e=>`<span class="dot" style="background:${EC[e]}" title="${esc(lab('e',e))}"></span>`).join('')}</span>`:''}</div></article>`}
+function sorted(a){const b=[...a];
+ if(S.sort==='name')b.sort((x,y)=>x.n.localeCompare(y.n));
+ else if(S.sort==='new')b.sort((x,y)=>y.rel.localeCompare(x.rel)||x.n.localeCompare(y.n));
+ else b.sort((x,y)=>RORD.indexOf(y.r)-RORD.indexOf(x.r)||y.rel.localeCompare(x.rel));return b}
+function renderMain(){const t=tr(),items=S.tab==='c'?C:TR;const list=sorted(items.filter(i=>pass(i)));
+ $('#count').textContent=S.tab==='c'?t.found(list.length):t.foundT(list.length);
+ $('#grid').innerHTML=list.length?list.map(S.tab==='c'?card:tcard).join(''):`<div class="empty">${t.none}</div>`;
+ let a='';for(const[g]of G[S.tab])for(const v of S.f[g]||[])a+=`<button data-rm-g="${g}" data-rm-v="${esc(v)}">${esc(lab(g,v))} ✕</button>`;
+ $('#active').innerHTML=a;
+ const n=Object.values(S.f).reduce((s,x)=>s+x.size,0)+(S.own!=='all'?1:0);$('#fbtn').textContent=t.filters+(n?` (${n})`:'')}
+function renderChrome(){const t=tr();document.documentElement.lang=S.lang==='uk'?'uk':'en';
+ $('#tab-c').textContent=t.c;$('#tab-t').textContent=t.t;
+ document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===S.tab));
+ document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===S.lang));
+ $('#q').placeholder=t.search;$('#q').value=S.q;
+ $('#sort').innerHTML=[['rarity',t.sortR],['name',t.sortN],['new',t.sortD]].map(([v,l])=>`<option value="${v}" ${S.sort===v?'selected':''}>${l}</option>`).join('');
+ $('#foot').innerHTML=t.foot}
+function saveURL(){try{const p=new URLSearchParams();if(S.tab!=='c')p.set('tab',S.tab);if(S.q)p.set('q',S.q);
+ for(const[g,s]of Object.entries(S.f))if(s.size)p.set(g,[...s].join(','));if(S.mode!=='all')p.set('m',S.mode);if(S.own!=='all')p.set('own',S.own);if(S.sort!=='rarity')p.set('sort',S.sort);
+ const qs=p.toString();history.replaceState(null,'',location.pathname+(qs?'?'+qs:''))}catch(e){}}
+function loadURL(){try{const p=new URLSearchParams(location.search);S.tab=p.get('tab')==='t'?'t':'c';S.q=p.get('q')||'';S.mode=p.get('m')==='any'?'any':'all';
+ S.own=['have','miss'].includes(p.get('own'))?p.get('own'):'all';S.sort=['name','new'].includes(p.get('sort'))?p.get('sort'):'rarity';
+ for(const[g]of[...G.c,...G.t]){const v=p.get(g);if(v)S.f[g]=new Set(v.split(','))}}catch(e){}}
+function render(){renderChrome();renderSide();renderMain();saveURL()}
+function update(){renderSide();renderMain();saveURL()}
+function saveOwned(){store.set('owned',[...S.owned])}
+function openCookie(id){const i=C.find(x=>x.id===id);if(!i)return;const t=tr(),own=S.owned.has(i.id);
+ $('#dlg').innerHTML=`<button class="x" aria-label="${t.close}" id="dx">✕</button><div class="dh"><div class="pic" style="--rc:${RC[i.r]}">${pic(i)}</div><div><h2>${esc(i.n)}</h2><div class="facts">
+ <span class="fact"><span class="dot" style="background:${RC[i.r]}"></span>${esc(lab('r',i.r))}</span><span class="fact">${esc(lab('c',i.c))}</span><span class="fact">${esc(lab('p',i.p))}</span>
+ ${i.e.map(e=>`<span class="fact"><span class="dot" style="background:${EC[e]}"></span>${esc(lab('e',e))}</span>`).join('')}</div>
+ <p style="margin:10px 0 0"><button class="btn" id="downToggle" aria-pressed="${own}" style="${own?'background:var(--mint);color:#fff':''}">${own?'✓ '+t.have:t.addOwn}</button></p></div></div>
+ <div class="db">${i.t.length?`<div class="facts">${i.t.slice().sort((a,b)=>TAGORD.indexOf(a)-TAGORD.indexOf(b)).map(x=>`<button class="fact" data-tagjump="${x}" style="cursor:pointer">${esc(lab('t',x))}</button>`).join('')}</div>`:''}
+ <h3>${t.skill}: ${esc(i.s)}</h3><p class="note">${t.cd}: ${i.cd} ${t.sec}. ${t.rel}: ${esc(i.rel)}</p><p>${esc(i.d)}</p>${t.enNote?`<p class="note">${t.enNote}</p>`:''}
+ <p><a href="https://cookierunkingdom.fandom.com/wiki/${encodeURIComponent(i.n.replace(/ /g,'_'))}" target="_blank" rel="noopener">${t.wiki}</a></p></div>`;
+ $('#dlg').dataset.id=i.id;$('#dlg').showModal()}
+function openTreasure(n){const i=TR.find(x=>x.n===n);if(!i)return;const t=tr();
+ $('#dlg').innerHTML=`<button class="x" aria-label="${t.close}" id="dx">✕</button><div class="dh"><div class="pic" style="--rc:${RC[i.r]||RC.Epic}">${pic(i)}</div><div><h2>${esc(i.n)}</h2><div class="facts">
+ <span class="fact"><span class="dot" style="background:${RC[i.r]}"></span>${esc(lab('r',i.r))}</span><span class="fact">${esc(lab('type',i.type))}${i.cd?`, ${i.cd} ${t.sec}`:''}</span>${i.e.map(e=>`<span class="fact"><span class="dot" style="background:${EC[e]}"></span>${esc(lab('e',e))}</span>`).join('')}</div></div></div>
+ <div class="db">${i.t.length?`<div class="facts">${i.t.map(x=>`<span class="fact">${esc(lab('t',x))}</span>`).join('')}</div>`:''}
+ <p>${i.d?esc(i.d):t.noDesc}</p>${i.l1?`<p class="note">${t.lv}: ${esc(i.l1)} → ${esc(i.lmax)}</p>`:''}${i.d&&t.enNote?`<p class="note">${t.enNote.replace('скілу','скарбу')}</p>`:''}
+ <p><a href="https://cookierunkingdom.fandom.com/wiki/${encodeURIComponent(i.n.replace(/ /g,'_'))}" target="_blank" rel="noopener">${t.wiki}</a></p></div>`;
+ delete $('#dlg').dataset.id;$('#dlg').showModal()}
+function toggleOwn(id){S.owned.has(id)?S.owned.delete(id):S.owned.add(id);saveOwned()}
+document.addEventListener('click',e=>{const b=e.target.closest('button,article,[data-tagjump]');if(!b)return;
+ if(b.dataset.tab){S.tab=b.dataset.tab;S.f={};S.q='';render();return}
+ if(b.dataset.lang){S.lang=b.dataset.lang;store.set('lang',S.lang);C.forEach(i=>delete i._s);TR.forEach(i=>delete i._s);render();return}
+ if(b.dataset.ownId){e.stopPropagation();toggleOwn(b.dataset.ownId);update();return}
+ if(b.dataset.g){const s=S.f[b.dataset.g]||(S.f[b.dataset.g]=new Set());s.has(b.dataset.v)?s.delete(b.dataset.v):s.add(b.dataset.v);update();return}
+ if(b.dataset.clr){S.f[b.dataset.clr]=new Set();update();return}
+ if(b.dataset.rmG){S.f[b.dataset.rmG].delete(b.dataset.rmV);update();return}
+ if(b.dataset.mode){S.mode=b.dataset.mode;update();return}
+ if(b.dataset.own){S.own=b.dataset.own;update();return}
+ if(b.dataset.tagjump){S.f={t:new Set([b.dataset.tagjump])};S.q='';$('#dlg').close();render();return}
+ if(b.id==='resetAll'){S.f={};S.q='';S.own='all';S.mode='all';render();return}
+ if(b.id==='markAll'||b.id==='unmarkAll'){C.filter(i=>pass(i)).forEach(i=>b.id==='markAll'?S.owned.add(i.id):S.owned.delete(i.id));saveOwned();update();return}
+ if(b.id==='copyCode'){const code='CB1:'+[...S.owned].join('.');$('#code').value=code;
+  (navigator.clipboard?navigator.clipboard.writeText(code):Promise.reject()).then(()=>$('#collMsg').textContent=tr().copied).catch(()=>{$('#code').select()});return}
+ if(b.id==='impCode'){const v=$('#code').value.trim().replace(/^CB1:/,'');const ids=v.split('.').filter(x=>C.some(c=>c.id===x));ids.forEach(x=>S.owned.add(x));saveOwned();update();$('#collMsg').textContent=tr().imported(ids.length);return}
+ if(b.id==='fbtn'){$('#side').classList.add('open');const sh=document.createElement('div');sh.className='shade';sh.onclick=closeSheet;document.body.append(sh);return}
+ if(b.id==='showRes'){closeSheet();return}
+ if(b.id==='dx'){$('#dlg').close();return}
+ if(b.id==='downToggle'){const id=$('#dlg').dataset.id;toggleOwn(id);update();openCookie(id);return}
+ if(b.dataset.id){openCookie(b.dataset.id);return}
+ if(b.dataset.tn){openTreasure(b.dataset.tn);return}});
+function closeSheet(){$('#side').classList.remove('open');document.querySelectorAll('.shade').forEach(x=>x.remove())}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet();const a=e.target.closest&&e.target.closest('article');if(a&&(e.key==='Enter'||e.key===' ')&&e.target===a){e.preventDefault();a.click()}});
+$('#dlg').addEventListener('click',e=>{if(e.target===$('#dlg'))$('#dlg').close()});
+let qt;$('#q').addEventListener('input',e=>{clearTimeout(qt);qt=setTimeout(()=>{S.q=e.target.value.trim();update()},120)});
+$('#sort').addEventListener('change',e=>{S.sort=e.target.value;renderMain();saveURL()});
+loadURL();
+Promise.all([fetch('cookies.json').then(r=>r.json()),fetch('treasures.json').then(r=>r.json())]).then(([c,t])=>{C=c;TR=t;render()})
+ .catch(()=>{$('#grid').innerHTML='<div class="empty">Не вдалося завантажити дані. Онови сторінку.</div>'});
+renderChrome();
+}
+</script>
+</body>
+</html>
