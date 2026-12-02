@@ -49,6 +49,17 @@ aside{position:sticky;top:92px;align-self:start;max-height:calc(100vh - 110px);o
 .chip[aria-pressed=true]{background:var(--ink);color:var(--panel)}
 .chip[aria-pressed=true] .n{color:var(--gold)}
 .chip:disabled{opacity:.35;cursor:default;box-shadow:none}
+.ic{width:24px;height:24px;object-fit:contain;flex:none;vertical-align:middle}
+.ic-r{width:auto;height:18px}.ic.pos{width:30px;height:20px}
+.rchip{padding-left:6px}.rchip .ic-r{height:20px}
+.rbw{position:absolute;left:6px;top:8px;z-index:2;line-height:0}.rbw .ic-r{height:22px;filter:drop-shadow(0 2px 0 rgb(0 0 0/.35))}
+.icons{display:flex;flex-wrap:wrap;gap:3px;align-items:center;min-height:24px}.icons .ic{width:22px;height:22px}.icons .ic.pos{width:30px;height:20px;margin-right:4px}
+.sub .ic{width:20px;height:20px}
+.fact .ic{width:20px;height:20px}.fact .ic-r{height:18px;width:auto}
+.fold summary{font-weight:900;font-size:15px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 10px;margin-bottom:6px;
+ border:2px solid var(--line);border-radius:12px;background:var(--card);box-shadow:0 2px 0 var(--line);min-height:44px}
+.fold summary::-webkit-details-marker{display:none}
+.fold summary span::after{content:" ▾";color:var(--soft)}.fold[open] summary span::after{content:" ▴"}
 .dot{width:12px;height:12px;border-radius:50%;border:2px solid var(--line);flex:none}
 .seg{display:flex;gap:4px}.seg button{flex:1;padding:6px 8px;font-size:14px;min-height:38px;box-shadow:0 2px 0 var(--line);border-width:2px}
 .seg button[aria-pressed=true]{background:var(--mint);color:#fff}
@@ -187,6 +198,15 @@ const RC={Common:'#c9a882',Rare:'#7cc2f0',Epic:'#c98cf0','Super Epic':'#ff7a8f',
 const EC={Fire:'#f2642a',Water:'#2d8ce0',Earth:'#a9743b',Wind:'#59c9a5',Light:'#fff0a8',Darkness:'#5b3f8c',Electricity:'#f2c40c',Ice:'#a8e6fb',Poison:'#8fd14a',Grass:'#2f9a47',Steel:'#98a4b0',Chaos:'#d6336c'};
 const ALIAS={Electricity:'thunder lightning lightening сандер блискавка електрика зевс',Fire:'flame вогонь',Ice:'frost лід',Darkness:'dark темрява',Light:'світло',Steel:'iron сталь залізо',Grass:'плант трава',Earth:'земля',Wind:'вітер',Water:'вода',Poison:'отрута яд',Chaos:'хаос'};
 const IMG='https://static.wikia.nocookie.net/cookierunkingdom/images/';
+const IC={
+ c:{Charge:'d/db/Charge.png',Defense:'6/66/Defense.png',Magic:'f/f7/Magic.png',Ambush:'3/30/Ambush.png',Healing:'f/f3/Healing.png',Ranged:'c/c8/Ranged.png',Bomber:'8/84/Bomber.png',Support:'a/ab/Support.png',BTS:'c/c0/BTS.png'},
+ p:{Front:'9/9e/Front.png',Middle:'5/50/Middle.png',Rear:'c/c8/Rear.png'},
+ r:{Common:'5/5f/Common.png',Rare:'9/9f/Rare.png',Epic:'2/26/Epic.png','Super Epic':'8/89/Super_Epic.png',Special:'2/24/Special.png',Legendary:'e/e2/Legendary.png',Dragon:'c/c7/Dragon.png',Ancient:'9/9b/Ancient.png',Beast:'1/17/Beast.png',Witch:'e/e6/Witch.png'},
+ e:{Fire:'2/28/Element_Fire.png',Light:'4/44/Element_Light.png',Poison:'1/1d/Element_Poison.png',Water:'e/ef/Element_Water.png',Earth:'8/81/Element_Earth.png',Ice:'7/70/Element_Ice.png',Electricity:'b/ba/Element_Electricity.png',Darkness:'6/64/Element_Darkness.png',Wind:'f/f4/Element_Wind.png',Steel:'e/e8/Element_Steel.png',Grass:'d/df/Element_Grass.png',Chaos:'d/da/Element_Chaos.png'},
+ t:{heal:'e/e0/Status_Healing.png',shield:'e/ec/Status_HP_Shield.png',stun:'7/74/Status_Stun.png',freeze:'a/a6/Status_Freeze.png',silence:'6/64/Status_Silence.png',sleep:'f/f2/Status_Sleep.png',charm:'5/50/Status_Charm.png',shackles:'d/da/Status_Shackles.png',taunt:'b/b5/Status_Taunt.png',immune:'3/34/Status_Immune_to_Interrupts.png',revive:'a/a1/Status_Revive.png',summon:'5/58/Status_Summon_Lifetime_Up.png',dmgres:'3/38/Status_DEF_Up.png',atkbuff:'d/dd/Status_ATK_Up.png',elembuff:'b/b8/Status_Elemental_Force.png',critbuff:'4/46/Status_CRIT_Chance_Up.png',atkspd:'b/bc/Status_ATK_SPD_Up.png',hpbuff:'f/f3/Status_Max_HP_Up.png',cdr:'6/61/Status_Cooldown_Down.png',healbuff:'d/d7/Status_HP_Increase.png',debres:'d/db/Status_Debuff_Resist.png',atkdown:'0/02/Status_ATK_Down.png',defdown:'e/e8/Status_DEF_Down.png',healdown:'5/5f/Status_Healing_Down.png',spddown:'5/5c/Status_MOV_SPD_Down.png',cdup:'8/80/Status_Cooldown_Up.png',amp:'1/1b/Status_Amplified_Debuffs.png',dot:'4/49/Status_Burn.png'},
+ tt:{heal:'e/e0/Status_Healing.png',shield:'e/ec/Status_HP_Shield.png',revive:'a/a1/Status_Revive.png',invuln:'3/34/Status_Immune_to_Interrupts.png',atk:'d/dd/Status_ATK_Up.png',crit:'4/46/Status_CRIT_Chance_Up.png',atkspd:'b/bc/Status_ATK_SPD_Up.png',cdr:'6/61/Status_Cooldown_Down.png',def:'3/38/Status_DEF_Up.png',hp:'f/f3/Status_Max_HP_Up.png',debuff:'e/e8/Status_DEF_Down.png',cc:'7/74/Status_Stun.png',summon:'5/58/Status_Summon_Lifetime_Up.png'}};
+function icon(g,v,cls){const k=g==='t'&&S.tab==='t'?'tt':g;const p=IC[k]&&IC[k][v];if(!p)return '';
+ return `<img class="ic ic-${g}${cls?' '+cls:''}" src="${IMG+p}/revision/latest/scale-to-width-down/${g==='r'?160:64}" alt="" title="${esc(lab(g,v))}" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`}
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $=s=>document.querySelector(s);
 const store={get(k,d){try{const v=localStorage.getItem('cb.'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('cb.'+k,JSON.stringify(v))}catch(e){}}};
@@ -218,13 +238,16 @@ function options(g){const items=S.tab==='c'?C:TR;const set=new Set();items.forEa
  else if(g==='p')a=['Front','Middle','Rear'];else a.sort((x,y)=>lab(g,x).localeCompare(lab(g,y)));return a}
 function renderSide(){const t=tr(),items=S.tab==='c'?C:TR;let h='';
  for(const[g,k]of G[S.tab]){const sel=S.f[g]||new Set();const base=items.filter(i=>pass(i,g));
-  h+=`<fieldset class="fg"><legend><span>${t[k]}</span>${sel.size?`<button class="mini" data-clr="${g}">${t.clear}</button>`:''}</legend>`;
+  const fold=g==='t';const open=fold&&(S.tagOpen||sel.size);
+  h+=fold?`<details class="fg fold" id="tagdet" ${open?'open':''}><summary><span>${t[k]}${sel.size?` (${sel.size})`:''}</span>${sel.size?`<button class="mini" data-clr="${g}">${t.clear}</button>`:''}</summary>`
+   :`<fieldset class="fg"><legend><span>${t[k]}</span>${sel.size?`<button class="mini" data-clr="${g}">${t.clear}</button>`:''}</legend>`;
   if(g==='t'&&S.tab==='c')h+=`<div class="seg" style="margin-bottom:8px"><button data-mode="all" aria-pressed="${S.mode==='all'}">${t.all}</button><button data-mode="any" aria-pressed="${S.mode==='any'}">${t.any}</button></div>`;
   h+='<div class="chips">';
   for(const v of options(g)){const n=base.filter(i=>vals(i,g).includes(v)).length;const on=sel.has(v);
-   const dot=g==='e'?`<span class="dot" style="background:${EC[v]}"></span>`:g==='r'?`<span class="dot" style="background:${RC[v]}"></span>`:'';
-   h+=`<button class="chip" data-g="${g}" data-v="${esc(v)}" aria-pressed="${on}" ${!n&&!on?'disabled':''} title="${esc(v)}">${dot}${esc(lab(g,v))}<span class="n">${n}</span></button>`}
-  h+='</div></fieldset>'}
+   const ico=icon(g,v)||(g==='e'?`<span class="dot" style="background:${EC[v]}"></span>`:g==='r'?`<span class="dot" style="background:${RC[v]}"></span>`:'');
+   const txt=g==='r'&&S.lang==='en'&&IC.r[v]?'':esc(lab(g,v));
+   h+=`<button class="chip${g==='r'?' rchip':''}" data-g="${g}" data-v="${esc(v)}" aria-pressed="${on}" ${!n&&!on?'disabled':''} title="${esc(lab(g,v))}" aria-label="${esc(lab(g,v))}">${ico}${txt}<span class="n">${n}</span></button>`}
+  h+=fold?'</div></details>':'</div></fieldset>'}
  if(S.tab==='c'){h+=`<fieldset class="fg"><legend>${t.own}</legend><div class="seg"><button data-own="all" aria-pressed="${S.own==='all'}">${t.ownAll}</button><button data-own="have" aria-pressed="${S.own==='have'}">${t.ownHave} (${S.owned.size})</button><button data-own="miss" aria-pressed="${S.own==='miss'}">${t.ownMiss}</button></div>
   <div class="coll"><div class="row"><button class="btn" id="markAll">${t.mark}</button><button class="btn" id="unmarkAll">${t.unmark}</button><button class="btn" id="copyCode">${t.copy}</button></div>
   <p>${t.collNote}</p><textarea id="code" rows="2" placeholder="${t.impPh}"></textarea><div class="row" style="margin-top:6px"><button class="btn" id="impCode">${t.imp}</button><span class="note" id="collMsg" role="status"></span></div></div></fieldset>`}
@@ -232,17 +255,18 @@ function renderSide(){const t=tr(),items=S.tab==='c'?C:TR;let h='';
  $('#side').innerHTML=h}
 function card(i){const t=tr(),own=S.owned.has(i.id);
  return `<article class="card" data-id="${i.id}" tabindex="0" role="button" aria-label="${esc(i.n)}">
- <div class="pic" style="--rc:${RC[i.r]}"><span class="rb">${esc(lab('r',i.r))}</span>
+ <div class="pic" style="--rc:${RC[i.r]}">${rbadge(i.r)}
  <button class="own" data-own-id="${i.id}" aria-pressed="${own}" title="${own?t.have:t.addOwn}" aria-label="${own?t.have:t.addOwn}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></button>
  ${pic(i)}</div>
- <div class="meta"><span class="name">${esc(i.n)}</span><span class="sub">${esc(lab('c',i.c))}, ${esc(lab('p',i.p).toLowerCase())}</span>
- ${i.e.length?`<span class="els">${i.e.map(e=>`<span class="dot" style="background:${EC[e]}" title="${esc(lab('e',e))}"></span>`).join('')}</span>`:''}</div></article>`}
+ <div class="meta"><span class="name">${esc(i.n)}</span><span class="sub">${icon('c',i.c)}${esc(lab('c',i.c))}</span>
+ <span class="icons">${icon('p',i.p,'pos')}${i.e.map(e=>icon('e',e)).join('')}</span></div></article>`}
+function rbadge(r){const b=icon('r',r);return b?`<span class="rbw">${b}</span>`:`<span class="rb">${esc(lab('r',r))}</span>`}
 function pic(i){const ini=esc(i.n.replace(/ Cookie.*/,'').split(/[\s-]+/).map(w=>w[0]).join('').slice(0,2));
  return `<span class="ph">${ini}</span>`+(i.img?`<img src="${IMG+i.img}/revision/latest/scale-to-width-down/200" alt="" loading="lazy" referrerpolicy="no-referrer" onload="this.style.opacity=1;this.previousElementSibling.remove()" onerror="this.remove()">`:'')}
 function tcard(i){const t=tr();
- return `<article class="card tcard" data-tn="${esc(i.n)}" tabindex="0" role="button" aria-label="${esc(i.n)}"><div class="pic" style="--rc:${RC[i.r]||RC.Epic}"><span class="rb">${esc(lab('r',i.r))}</span>${pic(i)}</div>
+ return `<article class="card tcard" data-tn="${esc(i.n)}" tabindex="0" role="button" aria-label="${esc(i.n)}"><div class="pic" style="--rc:${RC[i.r]||RC.Epic}">${rbadge(i.r)}${pic(i)}</div>
  <div class="meta"><span class="name">${esc(i.n)}</span><span class="sub">${esc(lab('type',i.type))}${i.cd?`, ${i.cd} ${t.sec}`:''}</span>
- ${i.e.length?`<span class="els">${i.e.map(e=>`<span class="dot" style="background:${EC[e]}" title="${esc(lab('e',e))}"></span>`).join('')}</span>`:''}</div></article>`}
+ <span class="icons">${i.e.map(e=>icon('e',e)).join('')}${i.t.map(x=>icon('t',x)).join('')}</span></div></article>`}
 function sorted(a){const b=[...a];
  if(S.sort==='name')b.sort((x,y)=>x.n.localeCompare(y.n));
  else if(S.sort==='new')b.sort((x,y)=>y.rel.localeCompare(x.rel)||x.n.localeCompare(y.n));
@@ -271,17 +295,17 @@ function update(){renderSide();renderMain();saveURL()}
 function saveOwned(){store.set('owned',[...S.owned])}
 function openCookie(id){const i=C.find(x=>x.id===id);if(!i)return;const t=tr(),own=S.owned.has(i.id);
  $('#dlg').innerHTML=`<button class="x" aria-label="${t.close}" id="dx">✕</button><div class="dh"><div class="pic" style="--rc:${RC[i.r]}">${pic(i)}</div><div><h2>${esc(i.n)}</h2><div class="facts">
- <span class="fact"><span class="dot" style="background:${RC[i.r]}"></span>${esc(lab('r',i.r))}</span><span class="fact">${esc(lab('c',i.c))}</span><span class="fact">${esc(lab('p',i.p))}</span>
- ${i.e.map(e=>`<span class="fact"><span class="dot" style="background:${EC[e]}"></span>${esc(lab('e',e))}</span>`).join('')}</div>
+ <span class="fact">${icon('r',i.r)||esc(lab('r',i.r))}</span><span class="fact">${icon('c',i.c)}${esc(lab('c',i.c))}</span><span class="fact">${icon('p',i.p,'pos')}${esc(lab('p',i.p))}</span>
+ ${i.e.map(e=>`<span class="fact">${icon('e',e)}${esc(lab('e',e))}</span>`).join('')}</div>
  <p style="margin:10px 0 0"><button class="btn" id="downToggle" aria-pressed="${own}" style="${own?'background:var(--mint);color:#fff':''}">${own?'✓ '+t.have:t.addOwn}</button></p></div></div>
- <div class="db">${i.t.length?`<div class="facts">${i.t.slice().sort((a,b)=>TAGORD.indexOf(a)-TAGORD.indexOf(b)).map(x=>`<button class="fact" data-tagjump="${x}" style="cursor:pointer">${esc(lab('t',x))}</button>`).join('')}</div>`:''}
+ <div class="db">${i.t.length?`<div class="facts">${i.t.slice().sort((a,b)=>TAGORD.indexOf(a)-TAGORD.indexOf(b)).map(x=>`<button class="fact" data-tagjump="${x}" style="cursor:pointer">${icon('t',x)}${esc(lab('t',x))}</button>`).join('')}</div>`:''}
  <h3>${t.skill}: ${esc(i.s)}</h3><p class="note">${t.cd}: ${i.cd} ${t.sec}. ${t.rel}: ${esc(i.rel)}</p><p>${esc(i.d)}</p>${t.enNote?`<p class="note">${t.enNote}</p>`:''}
  <p><a href="https://cookierunkingdom.fandom.com/wiki/${encodeURIComponent(i.n.replace(/ /g,'_'))}" target="_blank" rel="noopener">${t.wiki}</a></p></div>`;
  $('#dlg').dataset.id=i.id;$('#dlg').showModal()}
 function openTreasure(n){const i=TR.find(x=>x.n===n);if(!i)return;const t=tr();
  $('#dlg').innerHTML=`<button class="x" aria-label="${t.close}" id="dx">✕</button><div class="dh"><div class="pic" style="--rc:${RC[i.r]||RC.Epic}">${pic(i)}</div><div><h2>${esc(i.n)}</h2><div class="facts">
- <span class="fact"><span class="dot" style="background:${RC[i.r]}"></span>${esc(lab('r',i.r))}</span><span class="fact">${esc(lab('type',i.type))}${i.cd?`, ${i.cd} ${t.sec}`:''}</span>${i.e.map(e=>`<span class="fact"><span class="dot" style="background:${EC[e]}"></span>${esc(lab('e',e))}</span>`).join('')}</div></div></div>
- <div class="db">${i.t.length?`<div class="facts">${i.t.map(x=>`<span class="fact">${esc(lab('t',x))}</span>`).join('')}</div>`:''}
+ <span class="fact">${icon('r',i.r)||esc(lab('r',i.r))}</span><span class="fact">${esc(lab('type',i.type))}${i.cd?`, ${i.cd} ${t.sec}`:''}</span>${i.e.map(e=>`<span class="fact">${icon('e',e)}${esc(lab('e',e))}</span>`).join('')}</div></div></div>
+ <div class="db">${i.t.length?`<div class="facts">${i.t.map(x=>`<span class="fact">${icon('t',x)}${esc(lab('t',x))}</span>`).join('')}</div>`:''}
  <p>${i.d?esc(i.d):t.noDesc}</p>${i.l1?`<p class="note">${t.lv}: ${esc(i.l1)} → ${esc(i.lmax)}</p>`:''}${i.d&&t.enNote?`<p class="note">${t.enNote.replace('скілу','скарбу')}</p>`:''}
  <p><a href="https://cookierunkingdom.fandom.com/wiki/${encodeURIComponent(i.n.replace(/ /g,'_'))}" target="_blank" rel="noopener">${t.wiki}</a></p></div>`;
  delete $('#dlg').dataset.id;$('#dlg').showModal()}
@@ -291,7 +315,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button,article,[
  if(b.dataset.lang){S.lang=b.dataset.lang;store.set('lang',S.lang);C.forEach(i=>delete i._s);TR.forEach(i=>delete i._s);render();return}
  if(b.dataset.ownId){e.stopPropagation();toggleOwn(b.dataset.ownId);update();return}
  if(b.dataset.g){const s=S.f[b.dataset.g]||(S.f[b.dataset.g]=new Set());s.has(b.dataset.v)?s.delete(b.dataset.v):s.add(b.dataset.v);update();return}
- if(b.dataset.clr){S.f[b.dataset.clr]=new Set();update();return}
+ if(b.dataset.clr){e.preventDefault();S.f[b.dataset.clr]=new Set();update();return}
  if(b.dataset.rmG){S.f[b.dataset.rmG].delete(b.dataset.rmV);update();return}
  if(b.dataset.mode){S.mode=b.dataset.mode;update();return}
  if(b.dataset.own){S.own=b.dataset.own;update();return}
@@ -307,6 +331,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button,article,[
  if(b.id==='downToggle'){const id=$('#dlg').dataset.id;toggleOwn(id);update();openCookie(id);return}
  if(b.dataset.id){openCookie(b.dataset.id);return}
  if(b.dataset.tn){openTreasure(b.dataset.tn);return}});
+document.addEventListener('toggle',e=>{if(e.target.id==='tagdet')S.tagOpen=e.target.open},true);
 function closeSheet(){$('#side').classList.remove('open');document.querySelectorAll('.shade').forEach(x=>x.remove())}
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet();const a=e.target.closest&&e.target.closest('article');if(a&&(e.key==='Enter'||e.key===' ')&&e.target===a){e.preventDefault();a.click()}});
 $('#dlg').addEventListener('click',e=>{if(e.target===$('#dlg'))$('#dlg').close()});
