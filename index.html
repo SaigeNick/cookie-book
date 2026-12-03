@@ -143,6 +143,55 @@ dialog::backdrop{background:rgb(20 10 5/.55)}
 footer{max-width:1400px;margin:auto;padding:0 max(3vw,14px) 30px;font-size:13px;color:var(--soft)}
 footer a{color:inherit}
 .fbtn{display:none}.showbtn{display:none}
+
+/* ---- Modes */
+body.mtab #side,body.mtab .bar,body.mtab #active,body.mtab .grid,body.mtab #pill{display:none!important}
+body.mtab .wrap{grid-template-columns:minmax(0,1fr)}
+#modes{display:none}body.mtab #modes{display:block;max-width:1100px}
+.mchips{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 8px;margin:0 0 10px;scrollbar-width:none}
+.mchips::-webkit-scrollbar{display:none}
+.mchips button{flex:none;border:2.5px solid var(--line);border-radius:999px;background:var(--card);padding:8px 14px;min-height:42px;font-weight:800;font-size:15px;cursor:pointer;box-shadow:0 3px 0 var(--line);color:var(--ink);display:flex;align-items:center;gap:6px}
+.mchips button[aria-pressed=true]{background:var(--ink);color:var(--panel)}
+.mchips.sub button{font-size:14px;min-height:38px;padding:6px 12px;box-shadow:0 2px 0 var(--line)}
+.mchips .dot{width:9px;height:9px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 2px var(--line)}
+#modes h2{font-size:26px;margin:4px 0 6px}
+.mdesc{margin:0 0 12px;line-height:1.45;max-width:75ch}
+.now{border:2.5px solid var(--line);border-radius:14px;background:var(--panel2);padding:10px 14px;margin:0 0 14px;line-height:1.45}
+.now h3{margin:0 0 4px;font-size:16px}.now p{margin:4px 0}
+.mini{display:inline-flex;gap:6px;vertical-align:middle;flex-wrap:wrap}
+.mini button{width:44px;height:44px;border-radius:10px;border:2px solid var(--line);background:var(--rc);padding:0;cursor:pointer;overflow:hidden;display:grid;place-items:center}
+.mini button img{width:100%;height:100%;object-fit:contain}
+.mini button .ph{font-size:13px}
+.teams{display:grid;gap:14px}
+.team{border:2.5px solid var(--line);border-radius:16px;background:var(--card);padding:12px 14px;box-shadow:0 4px 0 var(--line)}
+.team h3{margin:0;font-size:17px;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.badge{font-size:12px;font-weight:800;border:2px solid var(--line);border-radius:999px;padding:2px 9px;white-space:nowrap}
+.badge.game{background:var(--gold);color:#3e2210}.badge.com{background:var(--mint);color:#fff}
+.tline{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:10px 0 8px}
+.tc{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0}
+.tc>button{position:relative;width:100%;max-width:92px;aspect-ratio:1;border:2.5px solid var(--line);border-radius:14px;background:var(--rc);padding:0;cursor:pointer;overflow:hidden;display:grid;place-items:center;box-shadow:0 3px 0 var(--line)}
+.tc>button img{width:100%;height:100%;object-fit:contain}
+.tc .own-ok{position:absolute;right:3px;top:3px;width:20px;height:20px;border-radius:50%;background:var(--mint);border:2px solid var(--line);display:grid;place-items:center}
+.tc .own-ok svg{width:11px;height:11px;color:#fff}
+.tc .tn{font-size:12px;font-weight:700;text-align:center;line-height:1.15;overflow-wrap:anywhere}
+.tc .tp .ic{width:22px;height:15px}
+.tc .alt{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;color:var(--soft)}
+.tc .alt .mini button{width:36px;height:36px;border-radius:8px}
+.trs{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 6px}
+.trs button,.trs span{display:inline-flex;align-items:center;gap:6px;border:2px solid var(--line);border-radius:10px;background:var(--panel);padding:3px 9px 3px 4px;font-size:13px;font-weight:700;min-height:36px;cursor:pointer;color:var(--ink)}
+.trs span{cursor:default;padding-left:9px}
+.trs img{width:28px;height:28px;object-fit:contain}
+.tmeta{font-size:13px;color:var(--soft);margin:4px 0 0;line-height:1.4}
+.tmeta a{color:inherit}
+.empty-m{border:2.5px dashed var(--line);border-radius:14px;padding:14px;color:var(--soft)}
+.plays{display:grid;gap:8px;margin:6px 0}
+.plays button{display:flex;align-items:center;gap:8px;text-align:left;border:2px solid var(--line);border-radius:12px;background:var(--card);padding:8px 12px;min-height:44px;cursor:pointer;color:var(--ink);font-weight:700;box-shadow:0 2px 0 var(--line)}
+.plays small{font-weight:600;color:var(--soft)}
+@media(max-width:600px){
+ #modes h2{font-size:22px}
+ .tline{gap:5px}.tc .tn{font-size:10.5px}.tc>button{border-radius:11px;border-width:2px}
+ .team{padding:10px}.trs button,.trs span{font-size:12px}
+}
 .burger,.bnav,.pill,.sheet{display:none}
 @media(max-width:900px){
  .wrap{grid-template-columns:minmax(0,1fr)}
@@ -210,6 +259,7 @@ footer a{color:inherit}
  <div class="tabs" role="tablist">
   <button class="tab" role="tab" id="tab-c" aria-selected="true" data-tab="c"></button>
   <button class="tab" role="tab" id="tab-t" aria-selected="false" data-tab="t"></button>
+  <button class="tab" role="tab" id="tab-m" aria-selected="false" data-tab="m"></button>
  </div>
  <span class="sp"></span>
  <div class="lang"><button class="btn" data-lang="uk">UA</button><button class="btn" data-lang="en">EN</button></div>
@@ -227,6 +277,7 @@ footer a{color:inherit}
   </div>
   <div class="active" id="active"></div>
   <div class="grid" id="grid"></div>
+  <section id="modes" aria-live="polite"></section>
  </main>
 </div>
 <footer id="foot"></footer>
@@ -237,7 +288,7 @@ footer a{color:inherit}
 <dialog id="dlg"></dialog>
 <script>
 {
-const T={uk:{c:'Печивки',t:'Скарби',search:'Пошук: назва, стихія, ефект…',filters:'Фільтри',reset:'Скинути все',clear:'скинути',
+const T={uk:{c:'Печивки',t:'Скарби',m:'Режими',search:'Пошук: назва, стихія, ефект…',filters:'Фільтри',reset:'Скинути все',clear:'скинути',
  rarity:'Рідкість',cls:'Клас',pos:'Позиція',el:'Стихія',tags:'Що вміє скіл',ttype:'Тип',teff:'Ефект',all:'усі обрані',any:'будь-який',
  own:'Колекція',ownAll:'Усі',ownHave:'Є в мене',ownMiss:'Нема',sortR:'Від найрідкісніших',sortRa:'Від звичайних',sortN:'За назвою',sortD:'Спершу нові',sortO:'Спершу старі',sortP:'За позицією (передні → задні)',sortC:'За класом',sortE:'За стихією',sortCd:'За перезарядкою (швидші спершу)',sortT:'Спершу активні',menu:'Меню',lang:'Мова',tOv:'Огляд',tBuild:'Білд',tLore:'Лор',fullDesc:'Повний опис з гри',allStats:'Усі цифри з гри (рівень скіла 100)',skNote:'Цифри — для максимального рівня скіла (100), з даних гри. Опис — наш переказ.',statsNote:'Англійською, як у самій грі.',share:'Поділитися',linkCopied:'Посилання скопійовано',noBuild:'Для цієї печивки гра не дає рекомендацій щодо налаштувань.',noStats:'Гра ще не зібрала статистику для цієї печивки, тому показуємо лише базові рекомендації.',mode:'Режим',topSet:'Топінги',tart:'Тарт',subs:'Бонусні ефекти топінгів',subsNote:'скільки гравців обирає',bea:'Бісквіт (Beascuit)',tier1:'Найкраще',tier2:'Альтернатива',bsrc:d=>`Рекомендації та статистика з самої гри (Setting Guide).${d?` Дані гри від ${d}.`:''}`,loreSoon:'Короткий переказ лору ще готується.',loreWiki:'Читати лор на вікі',myColl:'Моя колекція',about:'Про сайт',sortH:'Сортування',
  found:n=>n+' '+pl(n,['печивка','печивки','печивок']),foundT:n=>n+' '+pl(n,['скарб','скарби','скарбів']),
@@ -247,7 +298,7 @@ const T={uk:{c:'Печивки',t:'Скарби',search:'Пошук: назва,
  enNote:'Опис скілу англійською, як у грі.',wiki:'Сторінка на вікі',active:'Активний',passive:'Пасивний',lv:'Рівень 1 → макс.',noDesc:'Опису поки немає на вікі.',
  foot:'Фан-сайт, не пов’язаний з Devsisters. CookieRun: Kingdom і всі зображення належать Devsisters Corp. Картинки завантажуються з <a href="https://cookierunkingdom.fandom.com" target="_blank" rel="noopener">CookieRun: Kingdom Wiki</a>. Дані зі гри версії 7.11.',
  close:'Закрити',show:'Показати'},
-en:{c:'Cookies',t:'Treasures',search:'Search: name, element, effect…',filters:'Filters',reset:'Reset all',clear:'clear',
+en:{c:'Cookies',t:'Treasures',m:'Modes',search:'Search: name, element, effect…',filters:'Filters',reset:'Reset all',clear:'clear',
  rarity:'Rarity',cls:'Type',pos:'Position',el:'Element',tags:'Skill effects',ttype:'Kind',teff:'Effect',all:'match all',any:'match any',
  own:'Collection',ownAll:'All',ownHave:'Owned',ownMiss:'Missing',sortR:'Rarest first',sortRa:'Common first',sortN:'By name',sortD:'Newest first',sortO:'Oldest first',sortP:'By position (front → rear)',sortC:'By type',sortE:'By element',sortCd:'By cooldown (shortest first)',sortT:'Active first',menu:'Menu',lang:'Language',tOv:'Overview',tBuild:'Build',tLore:'Lore',fullDesc:'Full in-game description',allStats:'All in-game numbers (skill level 100)',skNote:'Numbers are for max skill level (100), taken from game data. The description is our own summary.',statsNote:'',share:'Share',linkCopied:'Link copied',noBuild:'The game gives no setting tips for this cookie.',noStats:'The game has no usage statistics for this cookie yet, so only the basic tips are shown.',mode:'Mode',topSet:'Toppings',tart:'Tart',subs:'Topping bonus effects',subsNote:'share of players who pick it',bea:'Beascuit',tier1:'Best',tier2:'Alternative',bsrc:d=>`Tips and statistics from the game itself (Setting Guide).${d?` Game data from ${d}.`:''}`,loreSoon:'A short lore summary is on its way.',loreWiki:'Read the lore on the wiki',myColl:'My collection',about:'About',sortH:'Sort',
  found:n=>n+(n==1?' cookie':' cookies'),foundT:n=>n+(n==1?' treasure':' treasures'),
@@ -325,7 +376,7 @@ function pass(it,skip){
 function options(g){const items=S.tab==='c'?C:TR;const set=new Set();items.forEach(i=>vals(i,g).forEach(v=>set.add(v)));let a=[...set];
  if(g==='r')a.sort((x,y)=>RORD.indexOf(x)-RORD.indexOf(y));else if(g==='t'&&S.tab==='c')a.sort((x,y)=>TAGORD.indexOf(x)-TAGORD.indexOf(y));
  else if(g==='p')a=['Front','Middle','Rear'];else a.sort((x,y)=>lab(g,x).localeCompare(lab(g,y)));return a}
-function renderSide(){const t=tr(),items=S.tab==='c'?C:TR;let h='';
+function renderSide(){if(S.tab==='m'){$('#side').innerHTML='';return}const t=tr(),items=S.tab==='c'?C:TR;let h='';
  for(const[g,k]of G[S.tab]){const sel=S.f[g]||new Set();const base=items.filter(i=>pass(i,g));
   const fold=g==='t';const open=fold&&(S.tagOpen||sel.size);
   h+=fold?`<details class="fg fold" id="tagdet" ${open?'open':''}><summary><span>${t[k]}${sel.size?` (${sel.size})`:''}</span>${sel.size?`<button class="mini" data-clr="${g}">${t.clear}</button>`:''}</summary>`
@@ -366,7 +417,7 @@ function sorted(a){const b=[...a],ri=x=>RORD.indexOf(x.r),POS=['Front','Middle',
   el:(x,y)=>(x.e.length?0:1)-(y.e.length?0:1)||lab('e',x.e[0]||'').localeCompare(lab('e',y.e[0]||''))||tie(x,y),
   cd:(x,y)=>(x.cd??999)-(y.cd??999)||tie(x,y),type:(x,y)=>(x.type==='active'?0:1)-(y.type==='active'?0:1)||(x.cd??999)-(y.cd??999)||tie(x,y)};
  return b.sort(by[S.sort]||by.rarity)}
-function renderMain(){const t=tr(),items=S.tab==='c'?C:TR;const list=sorted(items.filter(i=>pass(i)));
+function renderMain(){document.body.classList.toggle('mtab',S.tab==='m');renderModes();if(S.tab==='m')return;const t=tr(),items=S.tab==='c'?C:TR;const list=sorted(items.filter(i=>pass(i)));
  $('#count').textContent=S.tab==='c'?t.found(list.length):t.foundT(list.length);
  $('#grid').innerHTML=list.length?list.map(S.tab==='c'?card:tcard).join(''):`<div class="empty">${t.none}</div>`;
  let a='';for(const[g]of G[S.tab])for(const v of S.f[g]||[])a+=`<button data-rm-g="${g}" data-rm-v="${esc(v)}">${esc(lab(g,v))} ✕</button>`;
@@ -374,10 +425,11 @@ function renderMain(){const t=tr(),items=S.tab==='c'?C:TR;const list=sorted(item
  const n=Object.values(S.f).reduce((s,x)=>s+x.size,0)+(S.own!=='all'?1:0);$('#fbtn').textContent=t.filters+(n?` (${n})`:'');
  $('#pf').innerHTML=`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"><path d="M3 5h18l-7 8v6l-4 2v-8z"/></svg>${t.filters}${n?`<span class="cnt">${n}</span>`:''}`;
  $('#ps').innerHTML=`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M7 4v16m0 0-3-3m3 3 3-3M17 20V4m0 0-3 3m3-3 3 3"/></svg>${t.sortH}`}
-const NAV=[['c','c','GingerBrave'],['t','t',"Squishy Jelly Watch"]];
+const NAV=[['c','c','GingerBrave'],['t','t',"Squishy Jelly Watch"],['m','m','']];
+const MODEICON='<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 17.5 3 6V3h3l11.5 11.5M13 19l6-6M16 16l4 4M19 21l2-2M9.5 17.5 21 6V3h-3L6.5 14.5M11 19l-6-6M8 16l-4 4M5 21l-2-2"/></svg>';
 function renderNav(){const t=tr();
  $('#bnav').innerHTML=NAV.map(([tab,k,ic])=>{const it=tab==='c'?C.find(x=>x.n===ic):TR.find(x=>x.n===ic);
-  return `<button data-tab="${tab}" aria-selected="${S.tab===tab}">${it&&it.img?`<img src="${IMG+it.img}/revision/latest/scale-to-width-down/64" alt="" referrerpolicy="no-referrer">`:''}${t[k]}</button>`}).join('')}
+  return `<button data-tab="${tab}" aria-selected="${S.tab===tab}">${tab==='m'?MODEICON:it&&it.img?`<img src="${IMG+it.img}/revision/latest/scale-to-width-down/64" alt="" referrerpolicy="no-referrer">`:''}${t[k]}</button>`}).join('')}
 function renderMenu(){const t=tr();
  $('#menu').innerHTML=`<h3>${t.lang}</h3><div class="lang"><button class="btn" data-lang="uk" aria-pressed="${S.lang==='uk'}">Українська</button><button class="btn" data-lang="en" aria-pressed="${S.lang==='en'}">English</button></div>
  <button class="opt" id="goColl">${t.myColl} (${S.owned.size})</button><h3 style="margin-top:14px">${t.about}</h3><p class="note">${t.foot}</p>`}
@@ -385,19 +437,128 @@ function renderSortSheet(){const t=tr();
  $('#sortSheet').innerHTML=`<h3>${t.sortH}</h3>`+SORTS[S.tab].map(([v,k])=>`<button class="opt" data-sort="${v}" aria-pressed="${S.sort===v}">${t[k]}</button>`).join('')}
 function openSheet(el){closeSheet();lock();el.classList.add('open');const sh=document.createElement('div');sh.className='shade';sh.onclick=closeSheet;document.body.append(sh)}
 function renderChrome(){const t=tr();document.documentElement.lang=S.lang==='uk'?'uk':'en';
- $('#tab-c').textContent=t.c;$('#tab-t').textContent=t.t;
+ $('#tab-c').textContent=t.c;$('#tab-t').textContent=t.t;$('#tab-m').textContent=t.m;
  document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===S.tab));renderNav();
  document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===S.lang));
  $('#q').placeholder=t.search;$('#q').value=S.q;
- if(!SORTS[S.tab].some(([v])=>v===S.sort))S.sort='rarity';
- $('#sort').innerHTML=SORTS[S.tab].map(([v,k])=>`<option value="${v}" ${S.sort===v?'selected':''}>${t[k]}</option>`).join('');
+ const so=SORTS[S.tab]||SORTS.c;if(!so.some(([v])=>v===S.sort))S.sort='rarity';
+ $('#sort').innerHTML=so.map(([v,k])=>`<option value="${v}" ${S.sort===v?'selected':''}>${t[k]}</option>`).join('');
  $('#foot').innerHTML=t.foot}
-function saveURL(){try{const p=new URLSearchParams();if(S.tab!=='c')p.set('tab',S.tab);if(S.q)p.set('q',S.q);
+function saveURL(){try{const p=new URLSearchParams();if(S.tab!=='c')p.set('tab',S.tab);if(S.tab==='m'){p.set('mode',S.md||'arena');if(S.mg)p.set('g',S.mg)}if(S.q)p.set('q',S.q);
  for(const[g,s]of Object.entries(S.f))if(s.size)p.set(g,[...s].join(','));if(S.mode!=='all')p.set('m',S.mode);if(S.own!=='all')p.set('own',S.own);if(S.sort!=='rarity')p.set('sort',S.sort);if(S.open)p.set('cookie',S.open);
  const qs=p.toString();history.replaceState(null,'',location.pathname+(qs?'?'+qs:''))}catch(e){}}
-function loadURL(){try{const p=new URLSearchParams(location.search);S.tab=p.get('tab')==='t'?'t':'c';S.q=p.get('q')||'';S.mode=p.get('m')==='any'?'any':'all';
+function loadURL(){try{const p=new URLSearchParams(location.search);S.tab=['t','m'].includes(p.get('tab'))?p.get('tab'):'c';S.md=p.get('mode')||'arena';S.mg=p.get('g')||null;S.q=p.get('q')||'';S.mode=p.get('m')==='any'?'any':'all';
  S.own=['have','miss'].includes(p.get('own'))?p.get('own'):'all';S.sort=p.get('sort')||'rarity';S.open=p.get('cookie');
  for(const[g]of[...G.c,...G.t]){const v=p.get(g);if(v)S.f[g]=new Set(v.split(','))}}catch(e){}}
+// ---- Modes: game modes with teams (official from the game files + community), see modes.json
+const MT={uk:{
+ game:'Рекомендація гри',com:'Спільнота',team:n=>'Команда '+n,now:'Зараз у грі',season:'Сезон',until:'до',from:'з',
+ boost:'Бонусні печивки сезону',nextSeason:'Наступний сезон',week:'Цього тижня',thisWeek:'цього тижня',
+ notActive:'Зараз не в ротації. Команди з гри лишаються на майбутнє.',
+ arcadeNone:(n,d)=>`Останній сезон «${n}» завершився ${d}. Наступного сезону в даних гри ще немає, тож команд поки не показуємо: у кожного сезону свої правила й список дозволених печивок.`,
+ arcadeNow:(n,a,b,k)=>`Сезон «${n}», ${a} – ${b}. Дозволено печивок: ${k}.`,
+ pool:'Дозволені печивки',or:'або',tr:'Скарби',src:'Джерело',srcs:'Джерела',seen:n=>`Трапляється в ${n} ${pl(n,['публікації','публікаціях','публікаціях'])}`,
+ have:(a,b)=>`У тебе є ${a} з ${b}`,noTeams:'Поки немає перевірених команд для цього розділу.',loading:'Завантаження…',
+ gameNote:'Ці команди радить сама гра (дані з файлів гри). Оновлюються щотижня автоматично.',
+ comNote:'Команди гравців з відкритих джерел. Оновлюються щотижня; команди, яких ніхто не згадував 8 тижнів, ховаються.',
+ plays:'Де ця печивка грає',playsNone:'Поки не трапляється в командах на сайті.',arenaBoost:e=>`Бонус сезону арени: ${e}`,
+ fmt:d=>new Date(d+'T12:00:00Z').toLocaleDateString('uk-UA',{day:'numeric',month:'long',year:'numeric'}).replace(' р.',''),dm:d=>new Date(d+'T12:00:00Z').toLocaleDateString('uk-UA',{day:'numeric',month:'long'}),
+ front:'Передні → задні'},
+en:{
+ game:'Game recommendation',com:'Community',team:n=>'Team '+n,now:'In the game now',season:'Season',until:'until',from:'from',
+ boost:'Season bonus cookies',nextSeason:'Next season',week:'This week',thisWeek:'this week',
+ notActive:'Not in rotation right now. The game\'s teams are kept for when it returns.',
+ arcadeNone:(n,d)=>`The last season, “${n}”, ended on ${d}. The next season isn't in the game data yet, so no teams are shown: every season has its own rules and list of allowed cookies.`,
+ arcadeNow:(n,a,b,k)=>`Season “${n}”, ${a} – ${b}. Allowed cookies: ${k}.`,
+ pool:'Allowed cookies',or:'or',tr:'Treasures',src:'Source',srcs:'Sources',seen:n=>`Seen in ${n} ${n===1?'post':'posts'}`,
+ have:(a,b)=>`You have ${a} of ${b}`,noTeams:'No checked teams for this section yet.',loading:'Loading…',
+ gameNote:'The game itself recommends these teams (from the game files). Updated weekly, automatically.',
+ comNote:'Player teams from public sources. Updated weekly; teams nobody has mentioned for 8 weeks are hidden.',
+ plays:'Where this cookie plays',playsNone:'Not in any team on the site yet.',arenaBoost:e=>`Arena season bonus: ${e}`,
+ fmt:d=>new Date(d+'T12:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'}),dm:d=>new Date(d+'T12:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'long'}),
+ front:'Front → rear'}};
+const mt=()=>MT[S.lang==='uk'?'uk':'en'];
+const MODES=[
+ {id:'arena',n:{uk:'Арена королівства',en:'Kingdom Arena'},
+  d:{uk:'PvP-режим: твоя команда автоматично б\'ється з командами інших гравців. Сезон триває кілька тижнів, а за ранг дають нагороди. Щосезону гра дає бонус кільком печивкам.',
+     en:'PvP mode: your team automatically fights other players\' teams. A season lasts a few weeks and your rank earns rewards. Every season the game gives a bonus to a few cookies.'},
+  groups:[{id:'arena'}]},
+ {id:'guild',n:{uk:'Битва гільдії',en:'Guild Battle'},
+  d:{uk:'Уся гільдія б\'є спільних босів, і в рахунок іде сумарна шкода. Щотижня доступні кілька босів, і під кожного потрібна своя команда. Гра сама радить по дві команди на кожного боса.',
+     en:'The whole guild fights shared bosses and total damage counts. A few bosses are open each week, and each one needs its own team. The game itself recommends two teams per boss.'},
+  groups:[{id:'machine-god',boss:'Machine-God of the Eternal Void'},{id:'avatar',boss:'Avatar of Destiny'},{id:'abyss',boss:'Living Abyss'},{id:'rvd',boss:'Red Velvet Dragon'}]},
+ {id:'arcade',n:{uk:'Arcade Arena',en:'Arcade Arena'},
+  d:{uk:'PvP-режим із короткими сезонами. Кожен сезон має власні правила й список дозволених печивок, тому команди щоразу інші.',
+     en:'PvP mode with short seasons. Each season has its own rules and list of allowed cookies, so teams change every time.'},
+  groups:[]},
+ {id:'tower',n:{uk:'Sublime Cake Tower',en:'Sublime Cake Tower'},
+  d:{uk:'Наступниця старої Tower of Sweet Chaos, яку закрили на початку 2024 року. Складається з двох веж: у Decadent Choco Cake Tower на кожному підносі бос, а в Endless Strawberry Cake Tower — хвилі ворогів. Нагороду за кожен піднос дають один раз, тому команди тут підбирають під конкретний піднос.',
+     en:'The successor of the old Tower of Sweet Chaos, which closed in early 2024. It has two towers: Decadent Choco Cake Tower has a boss on every tray, and Endless Strawberry Cake Tower has waves of enemies. Each tray pays out once, so teams here are picked for a specific tray.'},
+  groups:[{id:'choco',n:'Decadent Choco Cake Tower'},{id:'strawberry',n:'Endless Strawberry Cake Tower'}]},
+ {id:'world',n:{uk:'Дослідження світу',en:'World Exploration'},
+  d:{uk:'Сюжетні епізоди у звичайному, Dark і Master режимах. Тут важлива загальна сила команди, шкода по області й живучість.',
+     en:'Story episodes in normal, Dark and Master modes. Overall team strength, area damage and survivability matter most here.'},
+  groups:[{id:'world'}]}];
+let MD=null;
+const byId=id=>C.find(x=>x.id===id);
+const POSORD={Front:0,Middle:1,Rear:2};
+function miniBtn(id){const i=byId(id);if(!i)return '';return `<button data-id="${i.id}" title="${esc(i.n)}" aria-label="${esc(i.n)}" style="--rc:${RC[i.r]}">${pic(i)}</button>`}
+function trChip(n){const i=TR.find(x=>x.n===n);if(!i)return `<span>${esc(n)}</span>`;
+ return `<button data-tn="${esc(i.n)}">${i.img?`<img src="${IMG+i.img}/revision/latest/scale-to-width-down/64" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:''}${esc(i.n)}</button>`}
+const host=u=>{try{return new URL(u).hostname.replace(/^www\./,'')}catch(e){return u}};
+function teamCard(tm,label,kind){const m=mt(),L=S.lang==='uk'?'uk':'en';
+ const ids=tm.c.slice().sort((a,b)=>(POSORD[(byId(a)||{}).p]??1)-(POSORD[(byId(b)||{}).p]??1));
+ const have=ids.filter(id=>S.owned.has(id)).length;
+ const cells=ids.map(id=>{const i=byId(id);if(!i)return '';const alt=(tm.alt||{})[id]||[];
+  return `<div class="tc"><button data-id="${i.id}" aria-label="${esc(i.n)}" style="--rc:${RC[i.r]}">${pic(i)}${S.owned.has(i.id)?'<span class="own-ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></span>':''}</button>
+  <span class="tn">${esc(i.n.replace(/ Cookie\b/,''))}</span><span class="tp">${icon('p',i.p,'pos')}</span>
+  ${alt.length?`<span class="alt">${m.or}<span class="mini">${alt.map(miniBtn).join('')}</span></span>`:''}</div>`}).join('');
+ const src=tm.src?`<p class="tmeta">${tm.src.length>1?m.srcs:m.src}: ${tm.src.map(s=>`<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(host(s.url))}</a> · ${m.fmt(s.date)}`).join('; ')}${tm.seen>1?`. ${m.seen(tm.seen)}`:''}.</p>`:'';
+ return `<article class="team" data-kind="${kind}"><h3>${esc(label)}<span class="badge ${kind==='game'?'game':'com'}">${kind==='game'?m.game:m.com}</span></h3>
+ <div class="tline">${cells}</div>
+ ${tm.tr&&tm.tr.length?`<div class="trs" aria-label="${m.tr}">${tm.tr.map(trChip).join('')}</div>`:''}
+ ${tm.note?`<p class="tmeta">${esc(tm.note[L]||tm.note.en)}</p>`:''}
+ ${S.owned.size?`<p class="tmeta">${m.have(have,ids.length)}</p>`:''}${src}</article>`}
+function modesView(){const m=mt(),L=S.lang==='uk'?'uk':'en';
+ const mode=MODES.find(x=>x.id===S.md)||MODES[0];S.md=mode.id;
+ let h=`<div class="mchips" role="tablist">${MODES.map(x=>`<button data-md="${x.id}" aria-pressed="${x.id===mode.id}">${esc(x.n[L])}</button>`).join('')}</div>
+ <h2>${esc(mode.n[L])}</h2><p class="mdesc">${esc(mode.d[L])}</p>`;
+ if(!MD)return h+`<p class="empty-m">${m.loading}</p>`;
+ const G=MD.game||{};
+ // what is going on in the game right now
+ if(mode.id==='arena'&&G.arena){const a=G.arena,cur=a.season,nx=a.next;let n='';
+  if(cur)n+=`<p>${m.season} <b>${esc(cur.name)}</b>, ${m.until} ${m.dm(cur.end)}.</p>${cur.boost?`<p>${m.boost}: <span class="mini">${cur.boost.c.map(miniBtn).join('')}</span> ${esc(cur.boost.effect)}</p>`:''}`;
+  if(nx)n+=`<p>${m.nextSeason} <b>${esc(nx.name)}</b> ${m.from} ${m.dm(nx.start)}${nx.boost?`: <span class="mini">${nx.boost.c.map(miniBtn).join('')}</span> ${esc(nx.boost.effect)}`:''}.</p>`;
+  if(n)h+=`<div class="now"><h3>${m.now}</h3>${n}</div>`}
+ if(mode.id==='guild'&&G.guild&&G.guild.week)h+=`<div class="now"><h3>${m.week} (${m.dm(G.guild.week.start)} – ${m.dm(G.guild.week.end)})</h3><p>${G.guild.active.map(esc).join(', ')}</p></div>`;
+ if(mode.id==='arcade'&&G.arcade){const a=G.arcade;
+  if(a.season)h+=`<div class="now"><h3>${m.now}</h3><p>${m.arcadeNow(esc(a.season.name),m.dm(a.season.start),m.dm(a.season.end),a.season.pool.length)}</p><p>${m.pool}: <span class="mini">${a.season.pool.map(miniBtn).join('')}</span></p></div>`;
+  else if(a.last)h+=`<div class="now"><h3>${m.now}</h3><p>${m.arcadeNone(esc(a.last.name),m.dm(a.last.end))}</p></div>`}
+ // groups (bosses, towers)
+ const groups=mode.groups;if(!groups.length)return h;
+ let g=groups.find(x=>x.id===S.mg)||groups[0];
+ if(groups.length>1){h+=`<div class="mchips sub" role="tablist">${groups.map(x=>{const act=x.boss&&G.guild&&G.guild.active.includes(x.boss);
+  return `<button data-mg="${x.id}" aria-pressed="${x.id===g.id}">${act?`<span class="dot" title="${m.thisWeek}"></span>`:''}${esc(x.boss||x.n||x.id)}</button>`}).join('')}</div>`;
+  if(g.boss&&G.guild&&!G.guild.active.includes(g.boss))h+=`<p class="tmeta" style="margin:0 0 10px">${m.notActive}</p>`}
+ const official=g.boss&&G.guild&&G.guild.bosses[g.boss]||[];
+ const com=(MD.community||[]).filter(t=>t.mode===mode.id&&t.group===g.id);
+ if(!official.length&&!com.length)return h+`<p class="empty-m">${m.noTeams}</p>`;
+ h+='<div class="teams">';
+ if(official.length)h+=`<p class="tmeta" style="margin:0">${m.gameNote}</p>`+official.map((t,k)=>teamCard(t,m.team(k+1),'game')).join('');
+ if(com.length)h+=`<p class="tmeta" style="margin:${official.length?'8px':'0'} 0 0">${m.comNote}</p>`+com.map(t=>teamCard(t,t.title[L]||t.title.en,'com')).join('');
+ return h+'</div>'}
+function renderModes(){$('#modes').innerHTML=S.tab==='m'?modesView():''}
+// teams and modes a cookie appears in (for the cookie dialog)
+function playsFor(id){const m=mt(),L=S.lang==='uk'?'uk':'en',out=[];if(!MD)return out;const G=MD.game||{};
+ const a=G.arena&&G.arena.season;if(a&&a.boost&&a.boost.c.includes(id))out.push({md:'arena',mg:'arena',t:MODES[0].n[L],s:m.arenaBoost(a.boost.effect)});
+ for(const mode of MODES)for(const g of mode.groups){
+  const off=g.boss&&G.guild&&G.guild.bosses[g.boss]||[];
+  off.forEach((t,k)=>{if(t.c.includes(id))out.push({md:mode.id,mg:g.id,t:`${mode.n[L]} · ${g.boss}`,s:`${m.game}, ${m.team(k+1).toLowerCase()}`})});
+  (MD.community||[]).filter(t=>t.mode===mode.id&&t.group===g.id&&(t.c.includes(id)||Object.values(t.alt||{}).some(v=>v.includes(id))))
+   .forEach(t=>out.push({md:mode.id,mg:g.id,t:`${mode.n[L]}${g.boss||g.n?' · '+(g.boss||g.n):''}`,s:`${m.com}: ${t.title[L]||t.title.en}${t.c.includes(id)?'':` (${m.or})`}`}))}
+ return out}
+function playsBlock(id){const m=mt(),p=playsFor(id);
+ return `<h3>${m.plays}</h3>${p.length?`<div class="plays">${p.map(x=>`<button data-goto="${x.md}|${x.mg}"><span>${esc(x.t)}<br><small>${esc(x.s)}</small></span></button>`).join('')}</div>`:`<p class="note">${m.playsNone}</p>`}`}
 function render(){renderChrome();renderSide();renderMain();saveURL()}
 function update(){renderSide();renderMain();saveURL()}
 function saveOwned(){store.set('owned',[...S.owned])}
@@ -427,7 +588,7 @@ function openCookie(id,keepTab){const i=C.find(x=>x.id===id);if(!i)return;const 
  ${i.e.map(e=>`<span class="fact">${icon('e',e)}${esc(lab('e',e))}</span>`).join('')}</div>
  <p class="dact"><button class="btn" id="downToggle" aria-pressed="${own}" style="${own?'background:var(--mint);color:#fff':''}">${own?'✓ '+t.have:t.addOwn}</button><button class="btn share" id="shareCookie">${t.share}</button></p></div></div>
  <div class="dtabs" role="tablist">${tabs.map(([k,l])=>`<button role="tab" data-dtab="${k}" aria-selected="${S.dtab===k}">${l}</button>`).join('')}</div>
- <div class="db" id="dbody" role="tabpanel">${S.dtab==='build'?buildTab(i):S.dtab==='lore'?loreTab(i):overviewTab(i)}</div>`;
+ <div class="db" id="dbody" role="tabpanel">${S.dtab==='build'?buildTab(i)+playsBlock(i.id):S.dtab==='lore'?loreTab(i):overviewTab(i)}</div>`;
  $('#dlg').dataset.id=i.id;S.open=slug(i.n);saveURL();if(!$('#dlg').open)$('#dlg').showModal()}
 function openTreasure(n){const i=TR.find(x=>x.n===n);if(!i)return;const t=tr();
  $('#dlg').innerHTML=`<button class="x" aria-label="${t.close}" id="dx">✕</button><div class="dh"><div class="pic" style="--rc:${RC[i.r]||RC.Epic}">${pic(i)}</div><div><h2>${esc(i.n)}</h2><div class="facts">
@@ -445,6 +606,9 @@ document.addEventListener('click',e=>{const b=e.target.closest('button,article,[
  if(b.dataset.clr){e.preventDefault();S.f[b.dataset.clr]=new Set();update();return}
  if(b.dataset.rmG){S.f[b.dataset.rmG].delete(b.dataset.rmV);update();return}
  if(b.dataset.mode){S.mode=b.dataset.mode;update();return}
+ if(b.dataset.md){S.md=b.dataset.md;S.mg=null;renderModes();saveURL();return}
+ if(b.dataset.mg){S.mg=b.dataset.mg;renderModes();saveURL();return}
+ if(b.dataset.goto){const[md,mg]=b.dataset.goto.split('|');S.md=md;S.mg=mg;S.tab='m';S.f={};S.q='';$('#dlg').close();render();window.scrollTo({top:0});return}
  if(b.dataset.own){S.own=b.dataset.own;update();return}
  if(b.dataset.tagjump){S.f={t:new Set([b.dataset.tagjump])};S.q='';$('#dlg').close();render();return}
  if(b.id==='resetAll'){S.f={};S.q='';S.own='all';S.mode='all';render();return}
@@ -487,9 +651,9 @@ addEventListener('scroll',()=>{const y=scrollY;if(mq.matches)$('.top').classList
 loadURL();
 // The catalog needs only cookies/treasures/builds; descriptions and skill numbers load in parallel
 // and are attached when they arrive, so the grid appears without waiting for the larger files.
-const EXTRA=Promise.all([fetch('texts.json').then(r=>r.json()).catch(()=>({})),fetch('skills.json').then(r=>r.json()).catch(()=>({c:{}}))]);
+const EXTRA=Promise.all([fetch('texts.json').then(r=>r.json()).catch(()=>({})),fetch('skills.json').then(r=>r.json()).catch(()=>({c:{}})),fetch('modes.json').then(r=>r.json()).catch(()=>({game:{},community:[]}))]);
 Promise.all([fetch('cookies.json').then(r=>r.json()),fetch('treasures.json').then(r=>r.json()),fetch('builds.json').then(r=>r.json()).catch(()=>null)]).then(([c,t,bd])=>{C=c;TR=t;BD=bd;render();
-  return EXTRA.then(([tx,sk])=>{C.forEach(i=>{const x=tx[i.id];if(x){i.sk=x.sk;i.about=x.about;i.lore=x.lore}i.st=sk.c&&sk.c[i.id];delete i._s});
+  return EXTRA.then(([tx,sk,md])=>{MD=md;renderModes();C.forEach(i=>{const x=tx[i.id];if(x){i.sk=x.sk;i.about=x.about;i.lore=x.lore}i.st=sk.c&&sk.c[i.id];delete i._s});
    if(S.q)render();
    const shown=$('#dlg').open&&S.open&&C.find(x=>x.id===$('#dlg').dataset.id&&slug(x.n)===S.open);
    if(shown)openCookie(shown.id,true);

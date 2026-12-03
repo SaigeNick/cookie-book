@@ -25,10 +25,12 @@ jobs:
         run: python3 scripts/update_builds.py
       - name: Refresh skills.json
         run: python3 scripts/update_skills.py
+      - name: Refresh modes.json (game modes, official teams, community teams)
+        run: python3 scripts/update_modes.py
       - name: Stop if nothing changed
         id: diff
         run: |
-          if git diff --quiet -- builds.json skills.json; then echo "changed=false" >> "$GITHUB_OUTPUT"; else echo "changed=true" >> "$GITHUB_OUTPUT"; fi
+          if git diff --quiet -- builds.json skills.json modes.json; then echo "changed=false" >> "$GITHUB_OUTPUT"; else echo "changed=true" >> "$GITHUB_OUTPUT"; fi
       - uses: actions/setup-node@v4
         if: steps.diff.outputs.changed == 'true'
         with:
@@ -47,6 +49,6 @@ jobs:
         run: |
           git config user.name "cookie-book-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add builds.json skills.json
-          git commit -m "Update builds and skill numbers from game data"
+          git add builds.json skills.json modes.json
+          git commit -m "Update builds, skill numbers and modes from game data"
           git push

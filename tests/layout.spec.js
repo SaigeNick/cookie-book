@@ -19,6 +19,11 @@ for (const width of [360, 768, 1024]) {
     await page.setViewportSize({ width, height: 800 });
     await open(page);
     expect(await overflow(page)).toBeLessThanOrEqual(0);
+    // every mode page, including team cards with alternatives
+    for (const m of ['arena', 'guild', 'arcade', 'tower', 'world']) {
+      await open(page, `/?tab=m&mode=${m}`);
+      expect(await overflow(page), m).toBeLessThanOrEqual(0);
+    }
   });
 }
 

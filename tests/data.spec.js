@@ -167,3 +167,64 @@ test.describe('skills.json (numbers from game data)', () => {
     expect(bad).toEqual([]);
   });
 });
+
+test.describe('modes.json (game modes and teams)', () => {
+  const modes = require('../modes.json');
+  const community = require('../community.json');
+  const ids = new Set(cookies.map((c) => c.id));
+  const norm = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]/g, '');
+  const byName = new Map(cookies.map((c) => [norm(c.n), c.id]));
+  const days = (a, b) => (new Date(a) - new Date(b)) / 86400000;
+
+  test('every hand-collected community team uses real cookies and has dated sources', () => {
+    const bad = [];
+    for (const t of community.teams) {
+      const name = t.title.en;
+      if (t.c.length !== 5) bad.push(`${name}: ${t.c.length} cookies`);
+      if (new Set(t.c).size !== t.c.length) bad.push(`${name}: duplicate cookie`);
+      for (const n of [...t.c, ...Object.keys(t.alt || {}), ...Object.values(t.alt || {}).flat()]) if (!byName.has(norm(n))) bad.push(`${name}: unknown cookie ${n}`);
+      for (const k of Object.keys(t.alt || {})) if (!t.c.includes(k)) bad.push(`${name}: alternative for a cookie not in the team (${k})`);
+      if (!t.src.length) bad.push(`${name}: no source`);
+      for (const s of t.src) {
+        if (!/^https:\/\//.test(s.url) || !/^\d{4}-\d{2}-\d{2}$/.test(s.date)) bad.push(`${name}: bad source`);
+        if (/\.ru\b|vk\.com/.test(s.url)) bad.push(`${name}: Russian source`);
+      }
+      if (!t.title.uk || !t.title.en) bad.push(`${name}: title not in both languages`);
+    }
+    expect(bad).toEqual([]);
+  });
+
+  test('published community teams are recent and match community.json', () => {
+    const bad = [];
+    for (const t of modes.community) {
+      if (days(modes.built, t.date) > 56) bad.push(`${t.title.en}: newest source ${t.date} is older than 8 weeks`);
+      if (!t.c.every((id) => ids.has(id))) bad.push(`${t.title.en}: unknown cookie id`);
+      const src = community.teams.find((x) => x.title.en === t.title.en && x.mode === t.mode);
+      if (!src) { bad.push(`${t.title.en}: not in community.json`); continue; }
+      const want = src.c.map((n) => byName.get(norm(n)));
+      if (JSON.stringify(want) !== JSON.stringify(t.c)) bad.push(`${t.title.en}: cookies differ from community.json`);
+    }
+    // every fresh team from community.json is published
+    for (const t of community.teams) {
+      const newest = t.src.map((s) => s.date).sort().pop();
+      if (days(modes.built, newest) <= 56 && !modes.community.some((x) => x.title.en === t.title.en)) bad.push(`${t.title.en}: missing from modes.json`);
+    }
+    expect(bad).toEqual([]);
+  });
+
+  test('game data: guild bosses have two official teams of 5 real cookies, arena season bonus cookies are real', () => {
+    const g = modes.game;
+    const bad = [];
+    for (const [boss, teams] of Object.entries(g.guild.bosses)) {
+      if (teams.length !== 2) bad.push(`${boss}: ${teams.length} teams`);
+      for (const t of teams) if (t.c.length !== 5 || !t.c.every((id) => ids.has(id))) bad.push(`${boss}: bad team`);
+    }
+    for (const b of g.guild.active) if (!g.guild.bosses[b]) bad.push(`active boss without teams: ${b}`);
+    for (const s of [g.arena.season, g.arena.next].filter(Boolean)) {
+      if (!(s.start <= s.end)) bad.push(`${s.name}: dates`);
+      if (s.boost && !s.boost.c.every((id) => ids.has(id))) bad.push(`${s.name}: unknown bonus cookie`);
+      if (s.boost && !/\d+(\.\d+)?%/.test(s.boost.effect)) bad.push(`${s.name}: effect without a number`);
+    }
+    expect(bad).toEqual([]);
+  });
+});

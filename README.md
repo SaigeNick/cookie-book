@@ -5,6 +5,8 @@ Fan-made catalog of CookieRun: Kingdom cookies and treasures with proper filters
 - Static site: `index.html` + `cookies.json` + `treasures.json`, no build step.
 - Cookie data comes from game data (version 7.11) cross-checked with the [CookieRun: Kingdom Wiki](https://cookierunkingdom.fandom.com); skill-effect tags combine wiki categories with manual review.
 - `skills.json` — every cookie's in-game skill numbers at max skill level (100), resolved from the game's own stat templates by `scripts/update_skills.py` (refreshed weekly with `builds.json`).
+- `modes.json` — game modes: official data from the game files (current Guild Battle bosses and the game's recommended teams, Kingdom Arena season and its bonus cookies, Arcade Arena seasons) plus community teams from `community.json`; built by `scripts/update_modes.py`, which hides community teams whose newest source is older than 8 weeks.
+- `community.json` — community teams with sources and dates, collected weekly (no Russian sources).
 - `texts.json` — hand-written UA/EN skill descriptions; every percentage in them is checked against `skills.json` by the tests.
 - Images are loaded from the CookieRun: Kingdom Wiki.
 - Your collection is stored only in your browser (localStorage).

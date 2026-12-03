@@ -1,0 +1,181 @@
+{
+  "_about": "Community teams collected from public sources. Updated weekly. Every team needs a source with a date; teams whose newest source is older than 8 weeks are hidden automatically by scripts/update_modes.py. Cookie and treasure names must match cookies.json / treasures.json (unknown treasures are shown without an icon). Awakened forms are listed under the base cookie (e.g. 'Hollyberry Cookie (Aegis)' -> 'Hollyberry Cookie').",
+  "checked": "2026-12-03",
+  "teams": [
+    {
+      "mode": "arena", "group": "arena",
+      "title": {"uk": "Lychee Dragon + Rajapendra", "en": "Lychee Dragon + Rajapendra"},
+      "c": ["Bouchéael Cookie", "Lychee Dragon Cookie", "Ananas Dragon Cookie", "Time Shadow Cookie", "Rajapendra Cookie of Mortality"],
+      "alt": {"Bouchéael Cookie": ["Nether Queen Cookie"], "Time Shadow Cookie": ["Povidone-Iodine Cookie"]},
+      "tr": ["Explorer's Monocle", "Great Sage's Gem", "TBD Ticking Jelly Watch"],
+      "seen": 6,
+      "src": [
+        {"url": "https://www.cookiebook.app/arena-teams/builds/normal-lychee-comp-season-2/", "date": "2026-11-20"},
+        {"url": "https://www.cookiebook.app/arena-teams/builds/1-arena-team/", "date": "2026-11-19"},
+        {"url": "https://www.cookiebook.app/arena-teams/builds/standard-lychee-arena-comp-3-3-build/", "date": "2026-11-12"}
+      ]
+    },
+    {
+      "mode": "arena", "group": "arena",
+      "title": {"uk": "Povidone-Iodine", "en": "Povidone-Iodine"},
+      "c": ["Nether Queen Cookie", "Povidone-Iodine Cookie", "Ananas Dragon Cookie", "Lychee Dragon Cookie", "Rajapendra Cookie of Mortality"],
+      "alt": {"Nether Queen Cookie": ["Sugar Swan Cookie"], "Ananas Dragon Cookie": ["Dark Enchantress Cookie"], "Rajapendra Cookie of Mortality": ["Silent Salt Cookie"]},
+      "tr": ["TBD Ticking Jelly Watch", "Great Sage's Gem", "Explorer's Monocle"],
+      "seen": 2,
+      "src": [
+        {"url": "https://www.cookiebook.app/arena-teams/builds/standard-povidone-comp/", "date": "2026-11-15"},
+        {"url": "https://www.cookiebook.app/arena-teams/builds/lychee-dragon-team/", "date": "2026-10-29"}
+      ]
+    },
+    {
+      "mode": "arena", "group": "arena",
+      "title": {"uk": "Hollyberry", "en": "Hollyberry"},
+      "c": ["Bouchéael Cookie", "Ananas Dragon Cookie", "Time Shadow Cookie", "Rajapendra Cookie of Mortality", "Hollyberry Cookie"],
+      "alt": {"Time Shadow Cookie": ["Povidone-Iodine Cookie"], "Hollyberry Cookie": ["Lychee Dragon Cookie"]},
+      "tr": ["Dream Conductor's Whistle", "Mysterious Jewelry Box", "Sleepyhead's Jelly Watch"],
+      "seen": 2,
+      "src": [
+        {"url": "https://www.cookiebook.app/arena-teams/builds/hollyberry-meta-dreaming-miracles/", "date": "2026-12-01"},
+        {"url": "https://www.cookiebook.app/arena-teams/builds/boucheael-povidone-standard-comp-counter/", "date": "2026-11-23"}
+      ]
+    },
+    {
+      "mode": "arena", "group": "arena",
+      "title": {"uk": "Timekeeper", "en": "Timekeeper"},
+      "c": ["Nether Queen Cookie", "Time Shadow Cookie", "Ananas Dragon Cookie", "Timekeeper Cookie", "Rajapendra Cookie of Mortality"],
+      "alt": {},
+      "tr": ["Explorer's Monocle", "Great Sage's Gem", "TBD Ticking Jelly Watch"],
+      "seen": 2,
+      "src": [
+        {"url": "https://www.cookiebook.app/arena-teams/builds/bleh-bleh-bleh/", "date": "2026-11-29"},
+        {"url": "https://www.cookiebook.app/arena-teams/builds/typical-lineup/", "date": "2026-11-15"}
+      ]
+    },
+    {
+      "mode": "arena", "group": "arena",
+      "title": {"uk": "Без драконів: Dark Enchantress + Sugar Swan", "en": "No dragons: Dark Enchantress + Sugar Swan"},
+      "c": ["Hollyberry Cookie", "Dark Enchantress Cookie", "Timekeeper Cookie", "Venom Dough Cookie", "Sugar Swan Cookie"],
+      "alt": {"Hollyberry Cookie": ["Millennial Tree Cookie"], "Dark Enchantress Cookie": ["Frost Queen Cookie"], "Timekeeper Cookie": ["Silent Salt Cookie"], "Venom Dough Cookie": ["Pavlova Cookie"], "Sugar Swan Cookie": ["Cream Unicorn Cookie"]},
+      "tr": ["Old Pilgrim's Scroll", "Squishy Jelly Watch", "Mysterious Jewelry Box"],
+      "note": {"uk": "Замість Squishy Jelly Watch підійде будь-який інший Jelly Watch.", "en": "Any other Jelly Watch works instead of Squishy Jelly Watch."},
+      "seen": 1,
+      "src": [
+        {"url": "https://gamertagmythras.com/blog/cookie-run-kingdom/kingdom-arena-meta-team", "date": "2026-11-01"}
+      ]
+    },
+    {
+      "mode": "guild", "group": "machine-god",
+      "title": {"uk": "Menthol + Seltzer", "en": "Menthol + Seltzer"},
+      "c": ["Seltzer Cookie", "Menthol Cookie", "Cream Ferret Cookie", "Frilled Jellyfish Cookie", "Sea Fairy Cookie"],
+      "alt": {"Frilled Jellyfish Cookie": ["Cream Soda Cookie"]},
+      "tr": ["Old Pilgrim's Scroll", "Crimson Magic Whistle", "Sleepyhead's Jelly Watch"],
+      "seen": 6,
+      "src": [
+        {"url": "https://www.cookiebook.app/guild-boss/builds/cream-ferret-meta-mgod/", "date": "2026-11-28"},
+        {"url": "https://www.cookiebook.app/guild-boss/builds/machine-god-team/", "date": "2026-11-22"},
+        {"url": "https://www.cookiebook.app/guild-boss/builds/cream-ferret-machine-god-team/", "date": "2026-11-15"}
+      ]
+    },
+    {
+      "mode": "guild", "group": "avatar",
+      "title": {"uk": "Rambutan", "en": "Rambutan"},
+      "c": ["Mint Choco Cookie", "Pudding à la Mode Cookie", "Crème Brûlée Cookie", "Cream Ferret Cookie", "Rambutan Cookie"],
+      "alt": {},
+      "tr": ["Old Pilgrim's Scroll", "Dream Conductor's Whistle", "Librarian's Enchanted Robes"],
+      "seen": 2,
+      "src": [
+        {"url": "https://www.cookiebook.app/guild-boss/builds/rambutan-meta-aod/", "date": "2026-11-25"},
+        {"url": "https://www.cookiebook.app/guild-boss/builds/rambutan-avatar-of-destiny-team/", "date": "2026-11-02"}
+      ]
+    },
+    {
+      "mode": "guild", "group": "avatar",
+      "title": {"uk": "Star Coral + Cream Puff", "en": "Star Coral + Cream Puff"},
+      "c": ["Mint Choco Cookie", "Crème Brûlée Cookie", "Cream Puff Cookie", "Cream Ferret Cookie", "Star Coral Cookie"],
+      "alt": {},
+      "tr": ["Squishy Jelly Watch", "Dream Conductor's Whistle", "Librarian's Enchanted Robes"],
+      "seen": 1,
+      "src": [
+        {"url": "https://www.cookiebook.app/guild-boss/builds/avatar-of-destiny/", "date": "2026-11-22"}
+      ]
+    },
+    {
+      "mode": "guild", "group": "abyss",
+      "title": {"uk": "Wind Archer", "en": "Wind Archer"},
+      "c": ["Wind Archer Cookie", "Cream Puff Cookie", "Cream Ferret Cookie", "Marshmallow Bunny Cookie", "Blueberry Pie Cookie"],
+      "alt": {},
+      "tr": ["Old Pilgrim's Scroll", "Librarian's Enchanted Robes", "Crimson Magic Whistle"],
+      "seen": 2,
+      "src": [
+        {"url": "https://www.cookiebook.app/guild-boss/builds/low-cd-mbunny-tla/", "date": "2026-11-25"},
+        {"url": "https://www.cookiebook.app/guild-boss/builds/wind-archer-living-abyss/", "date": "2026-11-02"}
+      ]
+    },
+    {
+      "mode": "guild", "group": "abyss",
+      "title": {"uk": "Wedding Cake + Black Forest", "en": "Wedding Cake + Black Forest"},
+      "c": ["Twizzly Gummy Cookie", "Eternal Sugar Cookie", "Blueberry Pie Cookie", "Wedding Cake Cookie", "Black Forest Cookie"],
+      "alt": {"Blueberry Pie Cookie": ["Cream Ferret Cookie"]},
+      "tr": ["Old Pilgrim's Scroll", "Crimson Magic Whistle", "Librarian's Enchanted Robes"],
+      "seen": 2,
+      "src": [
+        {"url": "https://www.cookiebook.app/guild-boss/builds/wedding-duo-tla/", "date": "2026-11-25"},
+        {"url": "https://www.cookiebook.app/guild-boss/builds/in-case-you-dont-have-the-wind-archer-team-built-yet-like-me/", "date": "2026-11-22"}
+      ]
+    },
+    {
+      "mode": "tower", "group": "choco",
+      "title": {"uk": "Піднос 55: водна команда", "en": "Tray 55: Water team"},
+      "c": ["Menthol Cookie", "Peppermint Cookie", "Seltzer Cookie", "Sea Fairy Cookie", "Frilled Jellyfish Cookie"],
+      "alt": {},
+      "tr": ["Old Pilgrim's Scroll", "Sleepyhead's Jelly Watch", "Crimson Magic Whistle"],
+      "seen": 1,
+      "src": [{"url": "https://www.cookiebook.app/cake-towers/builds/1-team-for-55-choco-tray/", "date": "2026-11-24"}]
+    },
+    {
+      "mode": "tower", "group": "choco",
+      "title": {"uk": "Піднос 54: Light + Wind Archer", "en": "Tray 54: Light + Wind Archer"},
+      "c": ["Wind Archer Cookie", "Nether Queen Cookie", "Clotted Cream Cookie", "Timekeeper Cookie", "Kouign-Amann Cookie"],
+      "alt": {},
+      "tr": ["Old Pilgrim's Scroll", "Sleepyhead's Jelly Watch", "Cape of the Vanquisher"],
+      "seen": 1,
+      "src": [{"url": "https://www.cookiebook.app/cake-towers/builds/cake-towers-team-build/", "date": "2026-11-06"}]
+    },
+    {
+      "mode": "tower", "group": "choco",
+      "title": {"uk": "Піднос 53: сон + Dark Enchantress", "en": "Tray 53: Sleep + Dark Enchantress"},
+      "c": ["Wind Archer Cookie", "Nether Queen Cookie", "Dark Enchantress Cookie", "Moonlight Cookie", "Stardust Cookie"],
+      "alt": {},
+      "tr": ["Cape of the Vanquisher", "Old Pilgrim's Scroll", "Sleepyhead's Jelly Watch"],
+      "seen": 1,
+      "src": [{"url": "https://www.cookiebook.app/cake-towers/builds/choco-tower-tray-53/", "date": "2026-11-05"}]
+    },
+    {
+      "mode": "world", "group": "world",
+      "title": {"uk": "Універсальна PvE-команда", "en": "General PvE team"},
+      "c": ["Sugar Swan Cookie", "Cream Ferret Cookie", "Dark Enchantress Cookie", "Ananas Dragon Cookie", "Millennial Tree Cookie"],
+      "alt": {},
+      "tr": ["Crimson Magic Whistle", "Sleepyhead's Jelly Watch", "Old Pilgrim's Scroll"],
+      "seen": 1,
+      "src": [{"url": "https://www.cookiebook.app/story-mode/builds/general-pve-team/", "date": "2026-11-03"}]
+    },
+    {
+      "mode": "world", "group": "world",
+      "title": {"uk": "Для новачків: тільки Epic (Crispia)", "en": "Beginners: Epics only (Crispia)"},
+      "c": ["Twizzly Gummy Cookie", "Crème Brûlée Cookie", "Star Coral Cookie", "Rebel Cookie", "Financier Cookie"],
+      "alt": {},
+      "tr": ["Old Pilgrim's Scroll", "Dream Conductor's Whistle", "Sleepyhead's Jelly Watch"],
+      "seen": 1,
+      "src": [{"url": "https://www.cookiebook.app/story-mode/builds/team-build/", "date": "2026-11-23"}]
+    },
+    {
+      "mode": "world", "group": "world",
+      "title": {"uk": "Beast-Yeast, епізод 3-4", "en": "Beast-Yeast, episode 3-4"},
+      "c": ["Mystic Flour Cookie", "Lychee Dragon Cookie", "Ananas Dragon Cookie", "Timekeeper Cookie", "Dark Cacao Cookie"],
+      "alt": {},
+      "tr": ["Old Pilgrim's Scroll", "Dream Conductor's Whistle", "Sleepyhead's Jelly Watch"],
+      "seen": 1,
+      "src": [{"url": "https://www.cookiebook.app/story-mode/builds/3-4/", "date": "2026-11-23"}]
+    }
+  ]
+}

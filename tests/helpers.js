@@ -36,7 +36,13 @@ async function open(page, path = '/') {
   await blockExternal(page);
   await page.addInitScript(() => { try { if (!sessionStorage.getItem('keep')) localStorage.clear(); } catch (e) {} });
   await page.goto(path);
-  await page.locator('.card').first().waitFor();
+  if (/[?&]tab=m\b/.test(path)) {
+    // modes tab: wait until modes.json has arrived (the loading note disappears)
+    await page.locator('#modes .mchips').first().waitFor();
+    await page.waitForFunction(() => !/Завантаження|Loading/.test(document.querySelector('#modes').textContent));
+  } else {
+    await page.locator('.card').first().waitFor();
+  }
 }
 
 async function count(page) {
