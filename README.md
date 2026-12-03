@@ -10,3 +10,16 @@ Fan-made catalog of CookieRun: Kingdom cookies and treasures with proper filters
 Not affiliated with Devsisters. CookieRun: Kingdom and all related assets belong to Devsisters Corp.
 
 Code licensed under AGPL-3.0.
+
+## Tests
+
+Automated checks live in `tests/` (Playwright):
+
+- **data** – every cookie and treasure has valid rarity, class, position, elements, effects, cooldown, release date and image path;
+- **filters** – what the page shows is compared with an independent recount from the JSON (chip counters, combinations, "match all/any", search slang, address bar);
+- **sort**, **collection**, **dialog / treasures / language**;
+- **layout** – no sideways scrolling from 360 px to desktop, tap targets big enough;
+- **mobile** – three cards per row, hiding header, filter pill, bottom sheets (swipe down to close, page locked behind).
+
+Run them with `npm install && npx playwright install chromium && npm test`.
+They also run on GitHub for every push.
