@@ -111,6 +111,24 @@ dialog::backdrop{background:rgb(20 10 5/.55)}
 .db h3{margin:12px 0 4px;font-size:17px}
 .db p{margin:4px 0;white-space:pre-line;font-size:15px}
 .note{font-size:12.5px;color:var(--soft)}
+.dtabs{display:flex;gap:6px;padding:0 20px;margin:4px 0 14px;position:sticky;top:0;z-index:3;background:var(--panel);padding-block:8px}
+.dtabs button{flex:1;border:2.5px solid var(--line);border-radius:12px;background:var(--card);font-weight:700;min-height:44px;cursor:pointer;box-shadow:0 2px 0 var(--line)}
+.dtabs button[aria-selected=true]{background:var(--ink);color:var(--panel)}
+.sum{font-size:17px;line-height:1.45;margin:0 0 12px;padding:12px 14px;background:var(--card);border:2.5px solid var(--line);border-radius:14px}
+.full{margin:12px 0;border:2px dashed var(--line);border-radius:12px;padding:8px 12px}
+.full summary{cursor:pointer;font-weight:700;min-height:32px;display:flex;align-items:center}
+.full p{font-size:14.5px}
+.brow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:6px 0 4px}
+.bitem{display:flex;align-items:center;gap:8px;background:var(--card);border:2.5px solid var(--line);border-radius:14px;padding:6px 12px 6px 6px;font-weight:700}
+.bitem img{width:44px;height:44px;object-fit:contain}
+.bitem small{display:block;font-weight:500;color:var(--soft);font-size:12.5px}
+.bar2{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 3.2em;gap:8px;align-items:center;margin:6px 0;font-size:14.5px}
+.bar2 .tr{height:14px;border-radius:9px;background:var(--card);border:2px solid var(--line);overflow:hidden}
+.bar2 .fl{height:100%;background:var(--pink)}
+.bar2 b{text-align:right}
+.tiers{display:grid;gap:6px;margin-top:6px}.tiers div{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.tiers span.k{font-weight:900;min-width:5.5em}
+.share{margin-left:6px}
 .x{position:absolute;right:12px;top:12px;width:44px;height:44px;border-radius:50%;border:2.5px solid var(--line);background:var(--card);font-size:22px;font-weight:900;cursor:pointer;box-shadow:0 2px 0 var(--line)}
 footer{max-width:1400px;margin:auto;padding:0 max(3vw,14px) 30px;font-size:13px;color:var(--soft)}
 footer a{color:inherit}
@@ -159,6 +177,9 @@ footer a{color:inherit}
  footer{display:none}
 }
 @media(max-width:600px){.dh{grid-template-columns:110px minmax(0,1fr)}
+ dialog{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;margin:0;border:0;border-radius:0;box-shadow:none}
+ .dh{padding:16px 16px 8px;gap:12px}.dh h2{font-size:22px}.dtabs{padding-inline:12px}.db{padding:0 16px 30px}
+ .x{position:fixed}
  .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
  .card{border-width:2.5px;border-radius:14px;box-shadow:0 3px 0 var(--line)}
  .pic{border-bottom-width:2.5px}
@@ -208,7 +229,7 @@ footer a{color:inherit}
 {
 const T={uk:{c:'Печивки',t:'Скарби',search:'Пошук: назва, стихія, ефект…',filters:'Фільтри',reset:'Скинути все',clear:'скинути',
  rarity:'Рідкість',cls:'Клас',pos:'Позиція',el:'Стихія',tags:'Що вміє скіл',ttype:'Тип',teff:'Ефект',all:'усі обрані',any:'будь-який',
- own:'Колекція',ownAll:'Усі',ownHave:'Є в мене',ownMiss:'Нема',sortR:'Від найрідкісніших',sortRa:'Від звичайних',sortN:'За назвою',sortD:'Спершу нові',sortO:'Спершу старі',sortP:'За позицією (передні → задні)',sortC:'За класом',sortE:'За стихією',sortCd:'За перезарядкою (швидші спершу)',sortT:'Спершу активні',menu:'Меню',lang:'Мова',myColl:'Моя колекція',about:'Про сайт',sortH:'Сортування',
+ own:'Колекція',ownAll:'Усі',ownHave:'Є в мене',ownMiss:'Нема',sortR:'Від найрідкісніших',sortRa:'Від звичайних',sortN:'За назвою',sortD:'Спершу нові',sortO:'Спершу старі',sortP:'За позицією (передні → задні)',sortC:'За класом',sortE:'За стихією',sortCd:'За перезарядкою (швидші спершу)',sortT:'Спершу активні',menu:'Меню',lang:'Мова',tOv:'Огляд',tBuild:'Білд',tLore:'Лор',fullDesc:'Повний опис з гри',share:'Поділитися',linkCopied:'Посилання скопійовано',noBuild:'Для цієї печивки гра не дає рекомендацій щодо налаштувань.',noStats:'Гра ще не зібрала статистику для цієї печивки, тому показуємо лише базові рекомендації.',mode:'Режим',topSet:'Топінги',tart:'Тарт',subs:'Бонусні ефекти топінгів',subsNote:'скільки гравців обирає',bea:'Бісквіт (Beascuit)',tier1:'Найкраще',tier2:'Альтернатива',bsrc:d=>`Рекомендації та статистика з самої гри (Setting Guide).${d?` Дані гри від ${d}.`:''}`,loreSoon:'Короткий переказ лору ще готується.',loreWiki:'Читати лор на вікі',myColl:'Моя колекція',about:'Про сайт',sortH:'Сортування',
  found:n=>n+' '+pl(n,['печивка','печивки','печивок']),foundT:n=>n+' '+pl(n,['скарб','скарби','скарбів']),
  none:'Нічого не знайшлося. Спробуй прибрати якийсь фільтр.',mark:'Позначити показані',unmark:'Зняти з показаних',copy:'Скопіювати код',imp:'Імпортувати',
  collNote:'Зберігається тільки в цьому браузері. Щоб перенести на інший пристрій, скопіюй код і встав його там.',impPh:'Встав код колекції',
@@ -218,7 +239,7 @@ const T={uk:{c:'Печивки',t:'Скарби',search:'Пошук: назва,
  close:'Закрити',show:'Показати'},
 en:{c:'Cookies',t:'Treasures',search:'Search: name, element, effect…',filters:'Filters',reset:'Reset all',clear:'clear',
  rarity:'Rarity',cls:'Type',pos:'Position',el:'Element',tags:'Skill effects',ttype:'Kind',teff:'Effect',all:'match all',any:'match any',
- own:'Collection',ownAll:'All',ownHave:'Owned',ownMiss:'Missing',sortR:'Rarest first',sortRa:'Common first',sortN:'By name',sortD:'Newest first',sortO:'Oldest first',sortP:'By position (front → rear)',sortC:'By type',sortE:'By element',sortCd:'By cooldown (shortest first)',sortT:'Active first',menu:'Menu',lang:'Language',myColl:'My collection',about:'About',sortH:'Sort',
+ own:'Collection',ownAll:'All',ownHave:'Owned',ownMiss:'Missing',sortR:'Rarest first',sortRa:'Common first',sortN:'By name',sortD:'Newest first',sortO:'Oldest first',sortP:'By position (front → rear)',sortC:'By type',sortE:'By element',sortCd:'By cooldown (shortest first)',sortT:'Active first',menu:'Menu',lang:'Language',tOv:'Overview',tBuild:'Build',tLore:'Lore',fullDesc:'Full in-game description',share:'Share',linkCopied:'Link copied',noBuild:'The game gives no setting tips for this cookie.',noStats:'The game has no usage statistics for this cookie yet, so only the basic tips are shown.',mode:'Mode',topSet:'Toppings',tart:'Tart',subs:'Topping bonus effects',subsNote:'share of players who pick it',bea:'Beascuit',tier1:'Best',tier2:'Alternative',bsrc:d=>`Tips and statistics from the game itself (Setting Guide).${d?` Game data from ${d}.`:''}`,loreSoon:'A short lore summary is on its way.',loreWiki:'Read the lore on the wiki',myColl:'My collection',about:'About',sortH:'Sort',
  found:n=>n+(n==1?' cookie':' cookies'),foundT:n=>n+(n==1?' treasure':' treasures'),
  none:'Nothing matches. Try removing a filter.',mark:'Mark shown as owned',unmark:'Unmark shown',copy:'Copy code',imp:'Import',
  collNote:'Saved only in this browser. To move it to another device, copy the code and paste it there.',impPh:'Paste a collection code',
@@ -242,6 +263,14 @@ const L={
   atkspd:['Швидкість атаки','ATK SPD'],cdr:['Перезарядка','Cooldown'],def:['Захист і опір','DEF & Resist'],hp:['Макс. HP','Max HP'],debuff:['Дебафи ворогам','Enemy debuffs'],cc:['Контроль','Crowd control'],
   dmg:['Шкода','Damage'],dispel:['Зняття бафів','Dispel'],coins:['Монети','Coins'],summon:['Для призваних','Summons']},
  ty:{active:['Активний','Active'],passive:['Пасивний','Passive']}};
+const MODE={Pvp:['Арена королівства','Kingdom Arena'],ArcadePvp:['Аркадна арена','Arcade Arena'],GuildBattle:['Гільдійська битва','Guild Battle']};
+const TOPUA={almond:'Мигдаль',applejelly:'Яблучне желе',candy:'Цукерка',caramel:'Карамель',chocolate:'Шоколад',hazelnut:'Фундук',kiwi:'Ківі',peanut:'Арахіс',raspberry:'Малина',walnut:'Волоський горіх'};
+const BONUA={cooldown:'Перезарядка',dmgresist:'Опір шкоді',atk:'Атака',atkspd:'Швидкість атаки',crit:'Шанс криту',critresist:'Опір криту',hp:'HP',def:'Захист',debuffresist:'Опір дебафам',amplifybuff:'Посилення бафів',dmgresistbypass:'Ігнор опору шкоді',firedmg:'Шкода Вогню',waterdmg:'Шкода Води',earthdmg:'Шкода Землі',winddmg:'Шкода Вітру',lightdmg:'Шкода Світла',darkdmg:'Шкода Темряви',elecdmg:'Шкода Блискавки',icedmg:'Шкода Льоду',poisondmg:'Шкода Отрути',grassdmg:'Шкода Трави',steeldmg:'Шкода Сталі'};
+const TOPIMG={almond:'5/56/Topping_almond_3.png',applejelly:'4/4d/Topping_applejelly_3.png',caramel:'e/e2/Topping_caramel_3.png',chocolate:'0/00/Topping_chocolate_3.png',hazelnut:'5/51/Topping_hazelnut_3.png',kiwi:'c/c2/Topping_kiwi_3.png',peanut:'0/04/Topping_peanut_3.png',raspberry:'6/63/Topping_raspberry_3.png',walnut:'6/62/Topping_walnut_3.png',candy:'2/26/Topping_candy_3.png'};
+const TARTIMG={almond:'8/88/Topping_tart_almond_3.png',applejelly:'7/73/Topping_tart_applejelly_3.png',candy:'a/a5/Topping_tart_candy_3.png',caramel:'7/7c/Topping_tart_caramel_3.png',chocolate:'4/44/Topping_tart_chocolate_3.png',hazelnut:'0/09/Topping_tart_hazelnut_3.png',kiwi:'3/37/Topping_tart_kiwi_3.png',peanut:'4/42/Topping_tart_peanut_3.png',raspberry:'4/4b/Topping_tart_raspberry_3.png',walnut:'f/f9/Topping_tart_walnut_3.png'};
+const BEAIMG={Charge:'5/53/Beascuit_charge_legendary.png',Defense:'2/29/Beascuit_defense_legendary.png',Magic:'e/e2/Beascuit_magic_legendary.png',Ambush:'8/8c/Beascuit_ambush_legendary.png',Healing:'3/3e/Beascuit_healing_legendary.png',Ranged:'2/24/Beascuit_ranged_legendary.png',Bomber:'1/13/Beascuit_bomber_legendary.png',Support:'1/13/Beascuit_support_legendary.png'};
+const slug=n=>n.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/ cookie\b/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const wimg=(p,w)=>p?`<img src="${IMG+p}/revision/latest/scale-to-width-down/${w||96}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:'';
 const TAGORD=['heal','shield','purify','immune','revive','summon','dmgres','debres','hpbuff','atkbuff','elembuff','critbuff','atkspd','cdr','healbuff','stun','freeze','silence','sleep','charm','shackles','taunt','atkdown','defdown','healdown','spddown','cdup','amp','dot','truedmg','dispel'];
 const RORD=['Common','Rare','Epic','Super Epic','Special','Legendary','Dragon','Ancient','Beast','Witch'];
 const RC={Common:'linear-gradient(160deg,#dcc3a4,#a8876a)',Rare:'linear-gradient(160deg,#8fd0f7,#3d8fd6)',Epic:'linear-gradient(160deg,#ff9cc8,#df4b93)','Super Epic':'linear-gradient(160deg,#d58af0,#8e35c4)',Special:'linear-gradient(160deg,#ffe27a,#f2a91c)',Legendary:'linear-gradient(160deg,#6fc2ff,#4fd8c6 50%,#86e27c)',Dragon:'linear-gradient(160deg,#ff9a6a,#d43c32)',Ancient:'linear-gradient(160deg,#bb8cf5,#6a3ac8)',Beast:'linear-gradient(160deg,#ff6a96,#a8184e)',Witch:'linear-gradient(160deg,#e874d6,#7e2590)'};
@@ -260,8 +289,8 @@ function icon(g,v,cls){const k=g==='t'&&S.tab==='t'?'tt':g;const p=IC[k]&&IC[k][
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $=s=>document.querySelector(s);
 const store={get(k,d){try{const v=localStorage.getItem('cb.'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('cb.'+k,JSON.stringify(v))}catch(e){}}};
-let C=[],TR=[];
-const S={tab:'c',q:'',lang:store.get('lang','uk'),f:{},mode:'all',own:'all',sort:'rarity',owned:new Set(store.get('owned',[]))};
+let C=[],TR=[],BD=null;
+const S={dtab:'ov',open:null,tab:'c',q:'',lang:store.get('lang','uk'),f:{},mode:'all',own:'all',sort:'rarity',owned:new Set(store.get('owned',[]))};
 const G={c:[['r','rarity'],['c','cls'],['p','pos'],['e','el'],['t','tags']],t:[['r','rarity'],['type','ttype'],['e','el'],['t','teff']]};
 const tr=()=>T[S.lang];
 const li=S.lang==='uk'?0:1;
@@ -354,30 +383,48 @@ function renderChrome(){const t=tr();document.documentElement.lang=S.lang==='uk'
  $('#sort').innerHTML=SORTS[S.tab].map(([v,k])=>`<option value="${v}" ${S.sort===v?'selected':''}>${t[k]}</option>`).join('');
  $('#foot').innerHTML=t.foot}
 function saveURL(){try{const p=new URLSearchParams();if(S.tab!=='c')p.set('tab',S.tab);if(S.q)p.set('q',S.q);
- for(const[g,s]of Object.entries(S.f))if(s.size)p.set(g,[...s].join(','));if(S.mode!=='all')p.set('m',S.mode);if(S.own!=='all')p.set('own',S.own);if(S.sort!=='rarity')p.set('sort',S.sort);
+ for(const[g,s]of Object.entries(S.f))if(s.size)p.set(g,[...s].join(','));if(S.mode!=='all')p.set('m',S.mode);if(S.own!=='all')p.set('own',S.own);if(S.sort!=='rarity')p.set('sort',S.sort);if(S.open)p.set('cookie',S.open);
  const qs=p.toString();history.replaceState(null,'',location.pathname+(qs?'?'+qs:''))}catch(e){}}
 function loadURL(){try{const p=new URLSearchParams(location.search);S.tab=p.get('tab')==='t'?'t':'c';S.q=p.get('q')||'';S.mode=p.get('m')==='any'?'any':'all';
- S.own=['have','miss'].includes(p.get('own'))?p.get('own'):'all';S.sort=p.get('sort')||'rarity';
+ S.own=['have','miss'].includes(p.get('own'))?p.get('own'):'all';S.sort=p.get('sort')||'rarity';S.open=p.get('cookie');
  for(const[g]of[...G.c,...G.t]){const v=p.get(g);if(v)S.f[g]=new Set(v.split(','))}}catch(e){}}
 function render(){renderChrome();renderSide();renderMain();saveURL()}
 function update(){renderSide();renderMain();saveURL()}
 function saveOwned(){store.set('owned',[...S.owned])}
-function openCookie(id){const i=C.find(x=>x.id===id);if(!i)return;const t=tr(),own=S.owned.has(i.id);
+function bon(k){return S.lang==='uk'&&BONUA[k]?BONUA[k]:(BD&&BD.beascuit[k])||k}
+function topName(k){return S.lang==='uk'&&TOPUA[k]?TOPUA[k]:(BD&&BD.toppings[k]?BD.toppings[k].n:k)}
+function buildTab(i){const t=tr(),b=BD&&BD.b[i.id];if(!b)return `<p>${t.noBuild}</p>`;const li=S.lang==='uk'?0:1;
+ const opt=k=>bon(BD.toppings[k]?BD.toppings[k].o.toLowerCase().replace(/[^a-z0-9]+/g,''):k);
+ return `<p class="note">${t.mode}: <b>${esc((MODE[b.m]||[b.m,b.m])[li])}</b></p>${b.nodata?`<p class="note">${t.noStats}</p>`:''}
+ <h3>${t.topSet}</h3><div class="brow">${b.top.map(([k,n])=>`<span class="bitem">${wimg(TOPIMG[k])}<span>${esc(topName(k))} ×${n}<small>${esc(opt(k))}</small></span></span>`).join('')}
+ <span class="bitem">${wimg(TARTIMG[b.tart])}<span>${t.tart}: ${esc(topName(b.tart))}<small>${esc(opt(b.tart))}</small></span></span></div>
+ ${b.sub?`<h3>${t.subs}</h3><p class="note">${t.subsNote}</p>${b.sub.map(([k,r])=>`<div class="bar2"><span>${esc(opt(k))}</span><span class="tr"><span class="fl" style="width:${Math.max(0,Math.min(100,r))}%"></span></span><b>${r}%</b></div>`).join('')}`:''}
+ <h3>${t.bea}</h3><div class="brow"><span class="bitem">${wimg(BEAIMG[i.c])}<span class="tiers"><div><span class="k">${t.tier1}</span>${b.t1.map(k=>`<span class="fact">${esc(bon(k))}</span>`).join('')}</div>
+ <div><span class="k">${t.tier2}</span>${b.t2.map(k=>`<span class="fact">${esc(bon(k))}</span>`).join('')}</div></span></span></div>
+ <p class="note" style="margin-top:12px">${t.bsrc(BD.src&&BD.src.date)}</p>`}
+function overviewTab(i){const t=tr(),sum=i.sum&&(i.sum[S.lang==='uk'?'uk':'en']||i.sum.en);
+ return `${sum?`<p class="sum">${esc(sum)}</p>`:''}
+ ${i.t.length?`<div class="facts">${i.t.slice().sort((a,b)=>TAGORD.indexOf(a)-TAGORD.indexOf(b)).map(x=>`<button class="fact" data-tagjump="${x}" style="cursor:pointer">${icon('t',x)}${esc(lab('t',x))}</button>`).join('')}</div>`:''}
+ <h3>${t.skill}: ${esc(i.s)}</h3><p class="note">${t.cd}: ${i.cd} ${t.sec}. ${t.rel}: ${esc(i.rel)}</p>
+ <details class="full" ${sum?'':'open'}><summary>${t.fullDesc}</summary><p>${esc(i.d)}</p>${t.enNote?`<p class="note">${t.enNote}</p>`:''}</details>`}
+function loreTab(i){const t=tr(),l=i.lore&&(i.lore[S.lang==='uk'?'uk':'en']||i.lore.en);
+ return `${l?`<p class="sum">${esc(l)}</p>`:`<p>${t.loreSoon}</p>`}<p><a href="https://cookierunkingdom.fandom.com/wiki/${encodeURIComponent(i.n.replace(/ /g,'_'))}" target="_blank" rel="noopener">${t.loreWiki}</a></p>`}
+function openCookie(id,keepTab){const i=C.find(x=>x.id===id);if(!i)return;const t=tr(),own=S.owned.has(i.id);if(!keepTab)S.dtab='ov';
+ const tabs=[['ov',t.tOv],['build',t.tBuild],['lore',t.tLore]];
  $('#dlg').innerHTML=`<button class="x" aria-label="${t.close}" id="dx">✕</button><div class="dh"><div class="pic" style="--rc:${RC[i.r]}">${pic(i)}</div><div><h2>${esc(i.n)}</h2><div class="facts">
  <span class="fact">${icon('r',i.r)||esc(lab('r',i.r))}</span><span class="fact">${icon('c',i.c)}${esc(lab('c',i.c))}</span><span class="fact">${icon('p',i.p,'pos')}${esc(lab('p',i.p))}</span>
  ${i.e.map(e=>`<span class="fact">${icon('e',e)}${esc(lab('e',e))}</span>`).join('')}</div>
- <p style="margin:10px 0 0"><button class="btn" id="downToggle" aria-pressed="${own}" style="${own?'background:var(--mint);color:#fff':''}">${own?'✓ '+t.have:t.addOwn}</button></p></div></div>
- <div class="db">${i.t.length?`<div class="facts">${i.t.slice().sort((a,b)=>TAGORD.indexOf(a)-TAGORD.indexOf(b)).map(x=>`<button class="fact" data-tagjump="${x}" style="cursor:pointer">${icon('t',x)}${esc(lab('t',x))}</button>`).join('')}</div>`:''}
- <h3>${t.skill}: ${esc(i.s)}</h3><p class="note">${t.cd}: ${i.cd} ${t.sec}. ${t.rel}: ${esc(i.rel)}</p><p>${esc(i.d)}</p>${t.enNote?`<p class="note">${t.enNote}</p>`:''}
- <p><a href="https://cookierunkingdom.fandom.com/wiki/${encodeURIComponent(i.n.replace(/ /g,'_'))}" target="_blank" rel="noopener">${t.wiki}</a></p></div>`;
- $('#dlg').dataset.id=i.id;$('#dlg').showModal()}
+ <p style="margin:10px 0 0"><button class="btn" id="downToggle" aria-pressed="${own}" style="${own?'background:var(--mint);color:#fff':''}">${own?'✓ '+t.have:t.addOwn}</button><button class="btn share" id="shareCookie">${t.share}</button></p></div></div>
+ <div class="dtabs" role="tablist">${tabs.map(([k,l])=>`<button role="tab" data-dtab="${k}" aria-selected="${S.dtab===k}">${l}</button>`).join('')}</div>
+ <div class="db" id="dbody" role="tabpanel">${S.dtab==='build'?buildTab(i):S.dtab==='lore'?loreTab(i):overviewTab(i)}</div>`;
+ $('#dlg').dataset.id=i.id;S.open=slug(i.n);saveURL();if(!$('#dlg').open)$('#dlg').showModal()}
 function openTreasure(n){const i=TR.find(x=>x.n===n);if(!i)return;const t=tr();
  $('#dlg').innerHTML=`<button class="x" aria-label="${t.close}" id="dx">✕</button><div class="dh"><div class="pic" style="--rc:${RC[i.r]||RC.Epic}">${pic(i)}</div><div><h2>${esc(i.n)}</h2><div class="facts">
  <span class="fact">${icon('r',i.r)||esc(lab('r',i.r))}</span><span class="fact">${esc(lab('type',i.type))}${i.cd?`, ${i.cd} ${t.sec}`:''}</span>${i.e.map(e=>`<span class="fact">${icon('e',e)}${esc(lab('e',e))}</span>`).join('')}</div></div></div>
  <div class="db">${i.t.length?`<div class="facts">${i.t.map(x=>`<span class="fact">${icon('t',x)}${esc(lab('t',x))}</span>`).join('')}</div>`:''}
  <p>${i.d?esc(i.d):t.noDesc}</p>${i.l1?`<p class="note">${t.lv}: ${esc(i.l1)} → ${esc(i.lmax)}</p>`:''}${i.d&&t.enNote?`<p class="note">${t.enNote.replace('скілу','скарбу')}</p>`:''}
  <p><a href="https://cookierunkingdom.fandom.com/wiki/${encodeURIComponent(i.n.replace(/ /g,'_'))}" target="_blank" rel="noopener">${t.wiki}</a></p></div>`;
- delete $('#dlg').dataset.id;$('#dlg').showModal()}
+ delete $('#dlg').dataset.id;S.open=null;saveURL();$('#dlg').showModal()}
 function toggleOwn(id){S.owned.has(id)?S.owned.delete(id):S.owned.add(id);saveOwned()}
 document.addEventListener('click',e=>{const b=e.target.closest('button,article,[data-tagjump]');if(!b)return;
  if(b.dataset.tab){if(S.tab!==b.dataset.tab){S.tab=b.dataset.tab;S.f={};S.q='';render()}window.scrollTo({top:0});return}
@@ -401,7 +448,10 @@ document.addEventListener('click',e=>{const b=e.target.closest('button,article,[
  if(b.dataset.sort){S.sort=b.dataset.sort;$('#sort').value=S.sort;closeSheet();renderMain();saveURL();window.scrollTo({top:0});return}
  if(b.id==='showRes'){closeSheet();return}
  if(b.id==='dx'){$('#dlg').close();return}
- if(b.id==='downToggle'){const id=$('#dlg').dataset.id;toggleOwn(id);update();openCookie(id);return}
+ if(b.dataset.dtab){S.dtab=b.dataset.dtab;openCookie($('#dlg').dataset.id,true);$('#dbody').scrollIntoView({block:'nearest'});return}
+ if(b.id==='shareCookie'){const url=location.href,n=C.find(x=>x.id===$('#dlg').dataset.id).n;
+  if(navigator.share)navigator.share({title:n,url}).catch(()=>{});else navigator.clipboard.writeText(url).then(()=>{b.textContent=tr().linkCopied}).catch(()=>{});return}
+ if(b.id==='downToggle'){const id=$('#dlg').dataset.id;toggleOwn(id);update();openCookie(id,true);return}
  if(b.dataset.id){openCookie(b.dataset.id);return}
  if(b.dataset.tn){openTreasure(b.dataset.tn);return}});
 document.addEventListener('toggle',e=>{if(e.target.id==='tagdet')S.tagOpen=e.target.open},true);
@@ -410,6 +460,7 @@ function unlock(){const b=document.body;if(!b.classList.contains('locked'))retur
 function closeSheet(){unlock();document.querySelectorAll('#side,.sheet').forEach(x=>{x.classList.remove('open');x.style.transform=''});document.querySelectorAll('.shade').forEach(x=>x.remove())}
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet();const a=e.target.closest&&e.target.closest('article');if(a&&(e.key==='Enter'||e.key===' ')&&e.target===a){e.preventDefault();a.click()}});
 $('#dlg').addEventListener('click',e=>{if(e.target===$('#dlg'))$('#dlg').close()});
+$('#dlg').addEventListener('close',()=>{S.open=null;saveURL()});
 let qt;$('#q').addEventListener('input',e=>{clearTimeout(qt);qt=setTimeout(()=>{S.q=e.target.value.trim();update()},120)});
 $('#sort').addEventListener('change',e=>{S.sort=e.target.value;renderMain();saveURL()});
 let lastY=0;const mq=matchMedia('(max-width:900px)');
@@ -423,7 +474,8 @@ document.addEventListener('touchend',()=>{if(!drag)return;const {sh,dy}=drag;dra
  if(dy>90)closeSheet();else sh.style.transform=''});
 addEventListener('scroll',()=>{const y=scrollY;if(mq.matches)$('.top').classList.toggle('hide',y>lastY&&y>70);lastY=y},{passive:true});
 loadURL();
-Promise.all([fetch('cookies.json').then(r=>r.json()),fetch('treasures.json').then(r=>r.json())]).then(([c,t])=>{C=c;TR=t;render()})
+Promise.all([fetch('cookies.json').then(r=>r.json()),fetch('treasures.json').then(r=>r.json()),fetch('builds.json').then(r=>r.json()).catch(()=>null)]).then(([c,t,bd])=>{C=c;TR=t;BD=bd;render();
+  if(S.open){const i=C.find(x=>slug(x.n)===S.open);if(i)openCookie(i.id);else{S.open=null;saveURL()}}})
  .catch(()=>{$('#grid').innerHTML='<div class="empty">Не вдалося завантажити дані. Онови сторінку.</div>'});
 renderChrome();
 }

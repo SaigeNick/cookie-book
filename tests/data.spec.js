@@ -64,3 +64,26 @@ test.describe('treasures.json', () => {
     expect(missing.length).toBeLessThanOrEqual(5);
   });
 });
+
+test.describe('builds.json', () => {
+  const builds = require('../builds.json');
+  test('every build belongs to a cookie and is well-formed', () => {
+    const ids = new Set(cookies.map((c) => c.id));
+    const bad = [];
+    for (const [id, b] of Object.entries(builds.b)) {
+      if (!ids.has(id)) bad.push(`${id}: unknown cookie`);
+      if (!['Pvp', 'ArcadePvp', 'GuildBattle'].includes(b.m)) bad.push(`${id}: mode ${b.m}`);
+      if (b.top.reduce((s, [, n]) => s + n, 0) !== 5) bad.push(`${id}: topping count`);
+      [...b.top.map(([k]) => k), b.tart, ...(b.sub || []).map(([k]) => k)].forEach((k) => builds.toppings[k] || bad.push(`${id}: topping ${k}`));
+      [...b.t1, ...b.t2].forEach((k) => builds.beascuit[k] || bad.push(`${id}: beascuit ${k}`));
+      (b.sub || []).forEach(([, r]) => (r >= 0 && r <= 100) || bad.push(`${id}: rate ${r}`));
+      if (!b.sub && !b.nodata) bad.push(`${id}: no stats and no flag`);
+    }
+    expect(bad).toEqual([]);
+  });
+
+  test('only collab cookies have no build at all', () => {
+    const missing = cookies.filter((c) => !builds.b[c.id]);
+    expect(missing.filter((c) => c.c !== 'BTS').map((c) => c.n)).toEqual([]);
+  });
+});
