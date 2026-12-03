@@ -115,6 +115,7 @@ dialog::backdrop{background:rgb(20 10 5/.55)}
 .dtabs button{flex:1;border:2.5px solid var(--line);border-radius:12px;background:var(--card);font-weight:700;min-height:44px;cursor:pointer;box-shadow:0 2px 0 var(--line)}
 .dtabs button[aria-selected=true]{background:var(--ink);color:var(--panel)}
 .sum{font-size:17px;line-height:1.45;margin:0 0 12px;padding:12px 14px;background:var(--card);border:2.5px solid var(--line);border-radius:14px}
+.sum.about{background:var(--panel2);border-color:var(--line);font-size:17.5px;font-weight:600}
 .sk{margin:0 0 12px;padding:12px 14px;background:var(--card);border:2.5px solid var(--line);border-radius:14px;line-height:1.45}
 .sk .skr{font-weight:800;font-size:17px;margin:0 0 6px}
 .sk .sks{margin:0 0 6px;font-size:15.5px}
@@ -484,8 +485,15 @@ document.addEventListener('touchend',()=>{if(!drag)return;const {sh,dy}=drag;dra
  if(dy>90)closeSheet();else sh.style.transform=''});
 addEventListener('scroll',()=>{const y=scrollY;if(mq.matches)$('.top').classList.toggle('hide',y>lastY&&y>70);lastY=y},{passive:true});
 loadURL();
-Promise.all([fetch('cookies.json').then(r=>r.json()),fetch('treasures.json').then(r=>r.json()),fetch('builds.json').then(r=>r.json()).catch(()=>null),fetch('texts.json').then(r=>r.json()).catch(()=>({})),fetch('skills.json').then(r=>r.json()).catch(()=>({c:{}}))]).then(([c,t,bd,tx,sk])=>{C=c;TR=t;BD=bd;C.forEach(i=>{const x=tx[i.id];if(x){i.sk=x.sk;i.about=x.about;i.lore=x.lore}i.st=sk.c&&sk.c[i.id]});render();
-  if(S.open){const i=C.find(x=>slug(x.n)===S.open);if(i)openCookie(i.id);else{S.open=null;saveURL()}}})
+// The catalog needs only cookies/treasures/builds; descriptions and skill numbers load in parallel
+// and are attached when they arrive, so the grid appears without waiting for the larger files.
+const EXTRA=Promise.all([fetch('texts.json').then(r=>r.json()).catch(()=>({})),fetch('skills.json').then(r=>r.json()).catch(()=>({c:{}}))]);
+Promise.all([fetch('cookies.json').then(r=>r.json()),fetch('treasures.json').then(r=>r.json()),fetch('builds.json').then(r=>r.json()).catch(()=>null)]).then(([c,t,bd])=>{C=c;TR=t;BD=bd;render();
+  return EXTRA.then(([tx,sk])=>{C.forEach(i=>{const x=tx[i.id];if(x){i.sk=x.sk;i.about=x.about;i.lore=x.lore}i.st=sk.c&&sk.c[i.id];delete i._s});
+   if(S.q)render();
+   const shown=$('#dlg').open&&S.open&&C.find(x=>x.id===$('#dlg').dataset.id&&slug(x.n)===S.open);
+   if(shown)openCookie(shown.id,true);
+   else if(S.open){const i=C.find(x=>slug(x.n)===S.open);if(i)openCookie(i.id);else{S.open=null;saveURL()}}})})
  .catch(()=>{$('#grid').innerHTML='<div class="empty">Не вдалося завантажити дані. Онови сторінку.</div>'});
 renderChrome();
 }
