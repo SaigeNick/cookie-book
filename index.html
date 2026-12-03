@@ -115,6 +115,7 @@ dialog::backdrop{background:rgb(20 10 5/.55)}
 footer{max-width:1400px;margin:auto;padding:0 max(3vw,14px) 30px;font-size:13px;color:var(--soft)}
 footer a{color:inherit}
 .fbtn{display:none}.showbtn{display:none}
+.burger,.bnav,.pill,.sheet{display:none}
 @media(max-width:900px){
  .wrap{grid-template-columns:minmax(0,1fr)}
  aside{position:fixed;inset:auto 0 0 0;top:auto;max-height:82vh;border-radius:22px 22px 0 0;z-index:40;transform:translateY(105%);transition:transform .2s;box-shadow:0 -4px 0 var(--line)}
@@ -124,7 +125,46 @@ footer a{color:inherit}
  .shade{position:fixed;inset:0;background:rgb(20 10 5/.45);z-index:35}
  .grid{grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:12px}
 }
-@media(max-width:600px){.dh{grid-template-columns:110px minmax(0,1fr)}.logo{font-size:26px}.top .in{gap:8px 12px}}
+@media(max-width:900px){
+ body{padding-bottom:calc(150px + env(safe-area-inset-bottom))}
+ .top{transition:transform .2s}.top.hide{transform:translateY(-110%)}
+ .top .in{flex-wrap:nowrap;padding:6px 14px;min-height:54px}
+ .top .tabs,.top .lang,.fbtn,#sort{display:none}
+ .logo{font-size:24px;text-shadow:0 2px 0 var(--line)}
+ .burger{display:grid;place-items:center;width:44px;height:44px;border:2.5px solid var(--line);border-radius:12px;background:var(--card);box-shadow:0 3px 0 var(--line);cursor:pointer}
+ .bar{margin-bottom:10px}.search{flex-basis:100%}.count{font-size:16px}
+ .wrap{padding-top:12px}
+ .bnav{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--panel);border-top:4px solid var(--line);padding:6px 8px calc(6px + env(safe-area-inset-bottom));gap:6px}
+ .bnav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;border:0;background:none;border-radius:12px;padding:4px 0;font-weight:700;font-size:13px;cursor:pointer;min-height:52px;color:var(--soft)}
+ .bnav button img{width:30px;height:30px;object-fit:contain;filter:grayscale(.6);opacity:.7}
+ .bnav button[aria-selected=true]{background:var(--card);color:var(--ink);box-shadow:inset 0 0 0 2.5px var(--line)}
+ .bnav button[aria-selected=true] img{filter:none;opacity:1}
+ .pill{display:flex;position:fixed;left:50%;transform:translateX(-50%);bottom:calc(78px + env(safe-area-inset-bottom));z-index:31;background:var(--ink);border:3px solid var(--line);border-radius:999px;box-shadow:0 4px 0 var(--line);overflow:hidden}
+ .pill button{border:0;background:none;color:var(--panel);font-weight:700;font-size:15px;padding:10px 18px;min-height:46px;display:flex;align-items:center;gap:8px;cursor:pointer;white-space:nowrap}
+ .pill button+button{border-left:2px solid rgb(255 255 255/.25)}
+ .pill .cnt{background:var(--pink);color:#fff;border-radius:999px;padding:0 8px;font-size:13px}
+ .sheet{display:block;position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--panel);border:3px solid var(--line);border-bottom:0;border-radius:22px 22px 0 0;padding:16px 16px calc(20px + env(safe-area-inset-bottom));max-height:82vh;overflow:auto;transform:translateY(105%);transition:transform .2s;box-shadow:0 -4px 0 var(--line)}
+ .sheet.open{transform:none}
+ .sheet h3{margin:0 0 10px;font-size:18px;font-weight:900}
+ .sheet .opt{display:flex;width:100%;align-items:center;gap:10px;text-align:left;border:2px solid var(--line);border-radius:12px;background:var(--card);padding:10px 14px;min-height:46px;margin-bottom:8px;font-weight:700;cursor:pointer;box-shadow:0 2px 0 var(--line)}
+ .sheet .opt[aria-pressed=true]{background:var(--ink);color:var(--panel)}
+ .sheet .lang{display:flex;gap:8px;margin-bottom:14px}.sheet .lang .btn{flex:1}
+ .sheet .note{margin-top:12px}
+ aside{bottom:0;padding-bottom:calc(18px + env(safe-area-inset-bottom))}
+ footer{display:none}
+}
+@media(max-width:600px){.dh{grid-template-columns:110px minmax(0,1fr)}
+ .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+ .card{border-width:2.5px;border-radius:14px;box-shadow:0 3px 0 var(--line)}
+ .pic{border-bottom-width:2.5px}
+ .rbw{left:4px;top:5px}.rbw .ic-r{height:14px}.rb{font-size:9px;padding:1px 5px;left:4px;top:5px}
+ .own{width:28px;height:28px;right:4px;top:4px;border-width:2px}.own svg{width:13px;height:13px}
+ .meta{padding:5px 6px 7px;flex-direction:row;flex-wrap:wrap;align-items:center;gap:3px}
+ .name{font-size:12.5px;flex-basis:100%;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+ .sub{font-size:0;gap:0}.sub .ic{width:18px;height:18px}
+ .icons{min-height:0;gap:2px}.icons .ic{width:18px;height:18px}.icons .ic.pos{width:24px;height:16px;margin-right:2px}
+ .tcard .pic{height:80px}.tdesc{display:none}
+}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -137,6 +177,7 @@ footer a{color:inherit}
  </div>
  <span class="sp"></span>
  <div class="lang"><button class="btn" data-lang="uk">UA</button><button class="btn" data-lang="en">EN</button></div>
+ <button class="burger" id="burger" aria-label="Menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
 </div></header>
 <div class="wrap">
  <aside id="side" aria-label="Filters"></aside>
@@ -153,12 +194,16 @@ footer a{color:inherit}
  </main>
 </div>
 <footer id="foot"></footer>
+<div class="pill" id="pill"><button id="pf"></button><button id="ps"></button></div>
+<nav class="bnav" id="bnav"></nav>
+<div class="sheet" id="menu" role="dialog" aria-modal="true"></div>
+<div class="sheet" id="sortSheet" role="dialog" aria-modal="true"></div>
 <dialog id="dlg"></dialog>
 <script>
 {
 const T={uk:{c:'Печивки',t:'Скарби',search:'Пошук: назва, стихія, ефект…',filters:'Фільтри',reset:'Скинути все',clear:'скинути',
  rarity:'Рідкість',cls:'Клас',pos:'Позиція',el:'Стихія',tags:'Що вміє скіл',ttype:'Тип',teff:'Ефект',all:'усі обрані',any:'будь-який',
- own:'Колекція',ownAll:'Усі',ownHave:'Є в мене',ownMiss:'Нема',sortR:'Від найрідкісніших',sortRa:'Від звичайних',sortN:'За назвою',sortD:'Спершу нові',sortO:'Спершу старі',sortP:'За позицією (передні → задні)',sortC:'За класом',sortE:'За стихією',sortCd:'За перезарядкою (швидші спершу)',sortT:'Спершу активні',
+ own:'Колекція',ownAll:'Усі',ownHave:'Є в мене',ownMiss:'Нема',sortR:'Від найрідкісніших',sortRa:'Від звичайних',sortN:'За назвою',sortD:'Спершу нові',sortO:'Спершу старі',sortP:'За позицією (передні → задні)',sortC:'За класом',sortE:'За стихією',sortCd:'За перезарядкою (швидші спершу)',sortT:'Спершу активні',menu:'Меню',lang:'Мова',myColl:'Моя колекція',about:'Про сайт',sortH:'Сортування',
  found:n=>n+' '+pl(n,['печивка','печивки','печивок']),foundT:n=>n+' '+pl(n,['скарб','скарби','скарбів']),
  none:'Нічого не знайшлося. Спробуй прибрати якийсь фільтр.',mark:'Позначити показані',unmark:'Зняти з показаних',copy:'Скопіювати код',imp:'Імпортувати',
  collNote:'Зберігається тільки в цьому браузері. Щоб перенести на інший пристрій, скопіюй код і встав його там.',impPh:'Встав код колекції',
@@ -168,7 +213,7 @@ const T={uk:{c:'Печивки',t:'Скарби',search:'Пошук: назва,
  close:'Закрити',show:'Показати'},
 en:{c:'Cookies',t:'Treasures',search:'Search: name, element, effect…',filters:'Filters',reset:'Reset all',clear:'clear',
  rarity:'Rarity',cls:'Type',pos:'Position',el:'Element',tags:'Skill effects',ttype:'Kind',teff:'Effect',all:'match all',any:'match any',
- own:'Collection',ownAll:'All',ownHave:'Owned',ownMiss:'Missing',sortR:'Rarest first',sortRa:'Common first',sortN:'By name',sortD:'Newest first',sortO:'Oldest first',sortP:'By position (front → rear)',sortC:'By type',sortE:'By element',sortCd:'By cooldown (shortest first)',sortT:'Active first',
+ own:'Collection',ownAll:'All',ownHave:'Owned',ownMiss:'Missing',sortR:'Rarest first',sortRa:'Common first',sortN:'By name',sortD:'Newest first',sortO:'Oldest first',sortP:'By position (front → rear)',sortC:'By type',sortE:'By element',sortCd:'By cooldown (shortest first)',sortT:'Active first',menu:'Menu',lang:'Language',myColl:'My collection',about:'About',sortH:'Sort',
  found:n=>n+(n==1?' cookie':' cookies'),foundT:n=>n+(n==1?' treasure':' treasures'),
  none:'Nothing matches. Try removing a filter.',mark:'Mark shown as owned',unmark:'Unmark shown',copy:'Copy code',imp:'Import',
  collNote:'Saved only in this browser. To move it to another device, copy the code and paste it there.',impPh:'Paste a collection code',
@@ -282,10 +327,22 @@ function renderMain(){const t=tr(),items=S.tab==='c'?C:TR;const list=sorted(item
  $('#grid').innerHTML=list.length?list.map(S.tab==='c'?card:tcard).join(''):`<div class="empty">${t.none}</div>`;
  let a='';for(const[g]of G[S.tab])for(const v of S.f[g]||[])a+=`<button data-rm-g="${g}" data-rm-v="${esc(v)}">${esc(lab(g,v))} ✕</button>`;
  $('#active').innerHTML=a;
- const n=Object.values(S.f).reduce((s,x)=>s+x.size,0)+(S.own!=='all'?1:0);$('#fbtn').textContent=t.filters+(n?` (${n})`:'')}
+ const n=Object.values(S.f).reduce((s,x)=>s+x.size,0)+(S.own!=='all'?1:0);$('#fbtn').textContent=t.filters+(n?` (${n})`:'');
+ $('#pf').innerHTML=`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"><path d="M3 5h18l-7 8v6l-4 2v-8z"/></svg>${t.filters}${n?`<span class="cnt">${n}</span>`:''}`;
+ $('#ps').innerHTML=`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M7 4v16m0 0-3-3m3 3 3-3M17 20V4m0 0-3 3m3-3 3 3"/></svg>${t.sortH}`}
+const NAV=[['c','c','GingerBrave'],['t','t',"Squishy Jelly Watch"]];
+function renderNav(){const t=tr();
+ $('#bnav').innerHTML=NAV.map(([tab,k,ic])=>{const it=tab==='c'?C.find(x=>x.n===ic):TR.find(x=>x.n===ic);
+  return `<button data-tab="${tab}" aria-selected="${S.tab===tab}">${it&&it.img?`<img src="${IMG+it.img}/revision/latest/scale-to-width-down/64" alt="" referrerpolicy="no-referrer">`:''}${t[k]}</button>`}).join('')}
+function renderMenu(){const t=tr();
+ $('#menu').innerHTML=`<h3>${t.lang}</h3><div class="lang"><button class="btn" data-lang="uk" aria-pressed="${S.lang==='uk'}">Українська</button><button class="btn" data-lang="en" aria-pressed="${S.lang==='en'}">English</button></div>
+ <button class="opt" id="goColl">${t.myColl} (${S.owned.size})</button><h3 style="margin-top:14px">${t.about}</h3><p class="note">${t.foot}</p>`}
+function renderSortSheet(){const t=tr();
+ $('#sortSheet').innerHTML=`<h3>${t.sortH}</h3>`+SORTS[S.tab].map(([v,k])=>`<button class="opt" data-sort="${v}" aria-pressed="${S.sort===v}">${t[k]}</button>`).join('')}
+function openSheet(el){closeSheet();el.classList.add('open');const sh=document.createElement('div');sh.className='shade';sh.onclick=closeSheet;document.body.append(sh)}
 function renderChrome(){const t=tr();document.documentElement.lang=S.lang==='uk'?'uk':'en';
  $('#tab-c').textContent=t.c;$('#tab-t').textContent=t.t;
- document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===S.tab));
+ document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===S.tab));renderNav();
  document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===S.lang));
  $('#q').placeholder=t.search;$('#q').value=S.q;
  if(!SORTS[S.tab].some(([v])=>v===S.sort))S.sort='rarity';
@@ -318,8 +375,8 @@ function openTreasure(n){const i=TR.find(x=>x.n===n);if(!i)return;const t=tr();
  delete $('#dlg').dataset.id;$('#dlg').showModal()}
 function toggleOwn(id){S.owned.has(id)?S.owned.delete(id):S.owned.add(id);saveOwned()}
 document.addEventListener('click',e=>{const b=e.target.closest('button,article,[data-tagjump]');if(!b)return;
- if(b.dataset.tab){S.tab=b.dataset.tab;S.f={};S.q='';render();return}
- if(b.dataset.lang){S.lang=b.dataset.lang;store.set('lang',S.lang);C.forEach(i=>delete i._s);TR.forEach(i=>delete i._s);render();return}
+ if(b.dataset.tab){if(S.tab!==b.dataset.tab){S.tab=b.dataset.tab;S.f={};S.q='';render()}window.scrollTo({top:0});return}
+ if(b.dataset.lang){S.lang=b.dataset.lang;store.set('lang',S.lang);C.forEach(i=>delete i._s);TR.forEach(i=>delete i._s);render();if($('#menu').classList.contains('open'))renderMenu();return}
  if(b.dataset.ownId){e.stopPropagation();toggleOwn(b.dataset.ownId);update();return}
  if(b.dataset.g){const s=S.f[b.dataset.g]||(S.f[b.dataset.g]=new Set());s.has(b.dataset.v)?s.delete(b.dataset.v):s.add(b.dataset.v);update();return}
  if(b.dataset.clr){e.preventDefault();S.f[b.dataset.clr]=new Set();update();return}
@@ -332,18 +389,24 @@ document.addEventListener('click',e=>{const b=e.target.closest('button,article,[
  if(b.id==='copyCode'){const code='CB1:'+[...S.owned].join('.');$('#code').value=code;
   (navigator.clipboard?navigator.clipboard.writeText(code):Promise.reject()).then(()=>$('#collMsg').textContent=tr().copied).catch(()=>{$('#code').select()});return}
  if(b.id==='impCode'){const v=$('#code').value.trim().replace(/^CB1:/,'');const ids=v.split('.').filter(x=>C.some(c=>c.id===x));ids.forEach(x=>S.owned.add(x));saveOwned();update();$('#collMsg').textContent=tr().imported(ids.length);return}
- if(b.id==='fbtn'){$('#side').classList.add('open');const sh=document.createElement('div');sh.className='shade';sh.onclick=closeSheet;document.body.append(sh);return}
+ if(b.id==='fbtn'||b.id==='pf'){openSheet($('#side'));return}
+ if(b.id==='ps'){renderSortSheet();openSheet($('#sortSheet'));return}
+ if(b.id==='burger'){renderMenu();openSheet($('#menu'));return}
+ if(b.id==='goColl'){openSheet($('#side'));const c=$('#side .coll');if(c)c.parentElement.scrollIntoView({block:'start'});return}
+ if(b.dataset.sort){S.sort=b.dataset.sort;$('#sort').value=S.sort;closeSheet();renderMain();saveURL();window.scrollTo({top:0});return}
  if(b.id==='showRes'){closeSheet();return}
  if(b.id==='dx'){$('#dlg').close();return}
  if(b.id==='downToggle'){const id=$('#dlg').dataset.id;toggleOwn(id);update();openCookie(id);return}
  if(b.dataset.id){openCookie(b.dataset.id);return}
  if(b.dataset.tn){openTreasure(b.dataset.tn);return}});
 document.addEventListener('toggle',e=>{if(e.target.id==='tagdet')S.tagOpen=e.target.open},true);
-function closeSheet(){$('#side').classList.remove('open');document.querySelectorAll('.shade').forEach(x=>x.remove())}
+function closeSheet(){document.querySelectorAll('#side,.sheet').forEach(x=>x.classList.remove('open'));document.querySelectorAll('.shade').forEach(x=>x.remove())}
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet();const a=e.target.closest&&e.target.closest('article');if(a&&(e.key==='Enter'||e.key===' ')&&e.target===a){e.preventDefault();a.click()}});
 $('#dlg').addEventListener('click',e=>{if(e.target===$('#dlg'))$('#dlg').close()});
 let qt;$('#q').addEventListener('input',e=>{clearTimeout(qt);qt=setTimeout(()=>{S.q=e.target.value.trim();update()},120)});
 $('#sort').addEventListener('change',e=>{S.sort=e.target.value;renderMain();saveURL()});
+let lastY=0;const mq=matchMedia('(max-width:900px)');
+addEventListener('scroll',()=>{const y=scrollY;if(mq.matches)$('.top').classList.toggle('hide',y>lastY&&y>70);lastY=y},{passive:true});
 loadURL();
 Promise.all([fetch('cookies.json').then(r=>r.json()),fetch('treasures.json').then(r=>r.json())]).then(([c,t])=>{C=c;TR=t;render()})
  .catch(()=>{$('#grid').innerHTML='<div class="empty">Не вдалося завантажити дані. Онови сторінку.</div>'});
