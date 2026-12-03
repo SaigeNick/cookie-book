@@ -536,7 +536,8 @@ function modesView(){const m=mt(),L=S.lang==='uk'?'uk':'en';
   if(a.season)h+=`<div class="now"><h3>${m.now}</h3><p>${m.arcadeNow(esc(a.season.name),m.dm(a.season.start),m.dm(a.season.end),a.season.pool.length)}</p><p>${m.pool}: <span class="mini">${a.season.pool.map(miniBtn).join('')}</span></p></div>`;
   else if(a.last)h+=`<div class="now"><h3>${m.now}</h3><p>${m.arcadeNone(esc(a.last.name),m.dm(a.last.end))}</p></div>`}
  // groups (bosses, towers)
- const groups=mode.groups;if(!groups.length)return h;
+ const groups=mode.groups;if(!groups.length){const com=(MD.community||[]).filter(t=>t.mode===mode.id);
+  return h+(com.length?`<div class="teams"><p class="tmeta" style="margin:0">${m.comNote}</p>${com.map(t=>teamCard(t,t.title[L]||t.title.en,'com')).join('')}</div>`:'')}
  let g=groups.find(x=>x.id===S.mg)||groups[0];
  if(groups.length>1){h+=`<div class="mchips sub" role="tablist">${groups.map(x=>{const act=x.boss&&G.guild&&G.guild.active.includes(x.boss);
   return `<button data-mg="${x.id}" aria-pressed="${x.id===g.id}">${act?`<span class="dot" title="${m.thisWeek}"></span>`:''}${esc(x.boss||x.n||x.id)}</button>`}).join('')}</div>`;
