@@ -72,3 +72,26 @@ test('arcade arena explains why there are no teams between seasons', async ({ pa
   if (a.season) await expect(page.locator('#modes .now')).toContainText(a.season.name);
   else if (a.last) await expect(page.locator('#modes .now')).toContainText(a.last.name);
 });
+
+test('every cookie and treasure shown in the modes tab opens its details without errors', async ({ page }) => {
+  const errors = [];
+  page.on('pageerror', (e) => errors.push(e.message));
+  for (const [m, groups] of [['arena', ['arena']], ['guild', ['machine-god', 'avatar', 'abyss', 'rvd']], ['tower', ['choco']], ['world', ['world']]]) {
+    for (const g of groups) {
+      await open(page, `/?tab=m&mode=${m}&g=${g}`);
+      const ids = [...new Set(await page.locator('#modes button[data-id]').evaluateAll((b) => b.map((x) => x.dataset.id)))];
+      for (const id of ids) {
+        await page.locator(`#modes button[data-id="${id}"]`).first().click();
+        await expect(page.locator('#dlg h2'), `${m}/${g}: ${id}`).toHaveText(name(id));
+        await page.locator('#dx').click();
+      }
+      const trs = [...new Set(await page.locator('#modes .trs button[data-tn]').evaluateAll((b) => b.map((x) => x.dataset.tn)))];
+      for (const n of trs) {
+        await page.locator(`#modes .trs button[data-tn="${n.replace(/"/g, '\\"')}"]`).first().click();
+        await expect(page.locator('#dlg h2')).toHaveText(n);
+        await page.locator('#dx').click();
+      }
+    }
+  }
+  expect(errors).toEqual([]);
+});
