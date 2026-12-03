@@ -145,6 +145,10 @@ footer a{color:inherit}
  .pill .cnt{background:var(--pink);color:#fff;border-radius:999px;padding:0 8px;font-size:13px}
  .sheet{display:block;position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--panel);border:3px solid var(--line);border-bottom:0;border-radius:22px 22px 0 0;padding:16px 16px calc(20px + env(safe-area-inset-bottom));max-height:82vh;overflow:auto;transform:translateY(105%);transition:transform .2s;box-shadow:0 -4px 0 var(--line)}
  .sheet.open{transform:none}
+ .sheet,aside{overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y}
+ .sheet::before,aside::before{content:"";display:block;width:44px;height:5px;border-radius:9px;background:var(--soft);opacity:.5;margin:-6px auto 12px}
+ .sheet.drag,aside.drag{transition:none}
+ body.locked{position:fixed;left:0;right:0;overflow:hidden}
  .sheet h3{margin:0 0 10px;font-size:18px;font-weight:900}
  .sheet .opt{display:flex;width:100%;align-items:center;gap:10px;text-align:left;border:2px solid var(--line);border-radius:12px;background:var(--card);padding:10px 14px;min-height:46px;margin-bottom:8px;font-weight:700;cursor:pointer;box-shadow:0 2px 0 var(--line)}
  .sheet .opt[aria-pressed=true]{background:var(--ink);color:var(--panel)}
@@ -339,7 +343,7 @@ function renderMenu(){const t=tr();
  <button class="opt" id="goColl">${t.myColl} (${S.owned.size})</button><h3 style="margin-top:14px">${t.about}</h3><p class="note">${t.foot}</p>`}
 function renderSortSheet(){const t=tr();
  $('#sortSheet').innerHTML=`<h3>${t.sortH}</h3>`+SORTS[S.tab].map(([v,k])=>`<button class="opt" data-sort="${v}" aria-pressed="${S.sort===v}">${t[k]}</button>`).join('')}
-function openSheet(el){closeSheet();el.classList.add('open');const sh=document.createElement('div');sh.className='shade';sh.onclick=closeSheet;document.body.append(sh)}
+function openSheet(el){closeSheet();lock();el.classList.add('open');const sh=document.createElement('div');sh.className='shade';sh.onclick=closeSheet;document.body.append(sh)}
 function renderChrome(){const t=tr();document.documentElement.lang=S.lang==='uk'?'uk':'en';
  $('#tab-c').textContent=t.c;$('#tab-t').textContent=t.t;
  document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===S.tab));renderNav();
@@ -400,12 +404,22 @@ document.addEventListener('click',e=>{const b=e.target.closest('button,article,[
  if(b.dataset.id){openCookie(b.dataset.id);return}
  if(b.dataset.tn){openTreasure(b.dataset.tn);return}});
 document.addEventListener('toggle',e=>{if(e.target.id==='tagdet')S.tagOpen=e.target.open},true);
-function closeSheet(){document.querySelectorAll('#side,.sheet').forEach(x=>x.classList.remove('open'));document.querySelectorAll('.shade').forEach(x=>x.remove())}
+function lock(){const b=document.body;if(b.classList.contains('locked'))return;b.dataset.y=scrollY;b.style.top=-scrollY+'px';b.classList.add('locked')}
+function unlock(){const b=document.body;if(!b.classList.contains('locked'))return;const y=+b.dataset.y||0;b.classList.remove('locked');b.style.top='';scrollTo(0,y);lastY=y}
+function closeSheet(){unlock();document.querySelectorAll('#side,.sheet').forEach(x=>{x.classList.remove('open');x.style.transform=''});document.querySelectorAll('.shade').forEach(x=>x.remove())}
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet();const a=e.target.closest&&e.target.closest('article');if(a&&(e.key==='Enter'||e.key===' ')&&e.target===a){e.preventDefault();a.click()}});
 $('#dlg').addEventListener('click',e=>{if(e.target===$('#dlg'))$('#dlg').close()});
 let qt;$('#q').addEventListener('input',e=>{clearTimeout(qt);qt=setTimeout(()=>{S.q=e.target.value.trim();update()},120)});
 $('#sort').addEventListener('change',e=>{S.sort=e.target.value;renderMain();saveURL()});
 let lastY=0;const mq=matchMedia('(max-width:900px)');
+let drag=null;
+document.addEventListener('touchstart',e=>{const sh=e.target.closest('.sheet.open,aside.open');if(!sh||!mq.matches)return;
+ drag={sh,y0:e.touches[0].clientY,top:sh.scrollTop<=0,dy:0}},{passive:true});
+document.addEventListener('touchmove',e=>{if(!drag)return;const dy=e.touches[0].clientY-drag.y0;
+ if(drag.top&&dy>0){e.preventDefault();drag.dy=dy;drag.sh.classList.add('drag');drag.sh.style.transform=`translateY(${dy}px)`}
+ else if(!drag.dy){drag.top=false}},{passive:false});
+document.addEventListener('touchend',()=>{if(!drag)return;const {sh,dy}=drag;drag=null;sh.classList.remove('drag');
+ if(dy>90)closeSheet();else sh.style.transform=''});
 addEventListener('scroll',()=>{const y=scrollY;if(mq.matches)$('.top').classList.toggle('hide',y>lastY&&y>70);lastY=y},{passive:true});
 loadURL();
 Promise.all([fetch('cookies.json').then(r=>r.json()),fetch('treasures.json').then(r=>r.json())]).then(([c,t])=>{C=c;TR=t;render()})
