@@ -87,3 +87,21 @@ test.describe('builds.json', () => {
     expect(missing.filter((c) => c.c !== 'BTS').map((c) => c.n)).toEqual([]);
   });
 });
+
+test.describe('texts.json', () => {
+  const texts = require('../texts.json');
+  test('every cookie has a short skill summary in Ukrainian and English', () => {
+    const bad = [];
+    for (const c of cookies) {
+      const s = texts[c.id] && texts[c.id].sum;
+      if (!s || !s.uk || !s.en) { bad.push(`${c.n}: missing`); continue; }
+      if (s.uk.length > 240 || s.en.length > 240) bad.push(`${c.n}: too long`);
+      if (/[а-яіїєґ]/i.test(s.en)) bad.push(`${c.n}: Cyrillic in English text`);
+    }
+    expect(bad).toEqual([]);
+  });
+  test('summaries only belong to existing cookies', () => {
+    const ids = new Set(cookies.map((c) => c.id));
+    expect(Object.keys(texts).filter((k) => !ids.has(k))).toEqual([]);
+  });
+});

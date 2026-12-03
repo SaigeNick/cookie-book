@@ -124,7 +124,7 @@ dialog::backdrop{background:rgb(20 10 5/.55)}
 .bitem small{display:block;font-weight:500;color:var(--soft);font-size:12.5px}
 .bar2{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 3.2em;gap:8px;align-items:center;margin:6px 0;font-size:14.5px}
 .bar2 .tr{height:14px;border-radius:9px;background:var(--card);border:2px solid var(--line);overflow:hidden}
-.bar2 .fl{height:100%;background:var(--pink)}
+.bar2 .fl{display:block;height:100%;background:var(--pink)}
 .bar2 b{text-align:right}
 .tiers{display:grid;gap:6px;margin-top:6px}.tiers div{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .tiers span.k{font-weight:900;min-width:5.5em}
@@ -301,7 +301,7 @@ function lab(g,v){const uk=S.lang==='uk';
 function vals(it,g){const v=it[g];return Array.isArray(v)?v:v==null?[]:[v]}
 function searchText(it){
  if(it._s)return it._s;
- const parts=[it.n,it.s||'',it.d||''];
+ const parts=[it.n,it.s||'',it.d||'',it.sum?it.sum.uk+' '+it.sum.en:''];
  for(const[g]of G[S.tab==='c'&&it.p?'c':'t'])for(const v of vals(it,g)){parts.push(v);if(L[g]&&L[g][v])parts.push(L[g][v]);
   if(g==='t'){const m=(it.p?L.t:L.tt)[v];if(m)parts.push(m[0],m[1])}if(g==='e'&&ALIAS[v])parts.push(ALIAS[v])}
  return it._s=parts.join(' ').toLowerCase()}
@@ -428,7 +428,7 @@ function openTreasure(n){const i=TR.find(x=>x.n===n);if(!i)return;const t=tr();
 function toggleOwn(id){S.owned.has(id)?S.owned.delete(id):S.owned.add(id);saveOwned()}
 document.addEventListener('click',e=>{const b=e.target.closest('button,article,[data-tagjump]');if(!b)return;
  if(b.dataset.tab){if(S.tab!==b.dataset.tab){S.tab=b.dataset.tab;S.f={};S.q='';render()}window.scrollTo({top:0});return}
- if(b.dataset.lang){S.lang=b.dataset.lang;store.set('lang',S.lang);C.forEach(i=>delete i._s);TR.forEach(i=>delete i._s);render();if($('#menu').classList.contains('open'))renderMenu();return}
+ if(b.dataset.lang){S.lang=b.dataset.lang;store.set('lang',S.lang);C.forEach(i=>delete i._s);TR.forEach(i=>delete i._s);render();if($('#menu').classList.contains('open'))renderMenu();if($('#dlg').open&&$('#dlg').dataset.id)openCookie($('#dlg').dataset.id,true);return}
  if(b.dataset.ownId){e.stopPropagation();toggleOwn(b.dataset.ownId);update();return}
  if(b.dataset.g){const s=S.f[b.dataset.g]||(S.f[b.dataset.g]=new Set());s.has(b.dataset.v)?s.delete(b.dataset.v):s.add(b.dataset.v);update();return}
  if(b.dataset.clr){e.preventDefault();S.f[b.dataset.clr]=new Set();update();return}
@@ -448,7 +448,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button,article,[
  if(b.dataset.sort){S.sort=b.dataset.sort;$('#sort').value=S.sort;closeSheet();renderMain();saveURL();window.scrollTo({top:0});return}
  if(b.id==='showRes'){closeSheet();return}
  if(b.id==='dx'){$('#dlg').close();return}
- if(b.dataset.dtab){S.dtab=b.dataset.dtab;openCookie($('#dlg').dataset.id,true);$('#dbody').scrollIntoView({block:'nearest'});return}
+ if(b.dataset.dtab){S.dtab=b.dataset.dtab;openCookie($('#dlg').dataset.id,true);return}
  if(b.id==='shareCookie'){const url=location.href,n=C.find(x=>x.id===$('#dlg').dataset.id).n;
   if(navigator.share)navigator.share({title:n,url}).catch(()=>{});else navigator.clipboard.writeText(url).then(()=>{b.textContent=tr().linkCopied}).catch(()=>{});return}
  if(b.id==='downToggle'){const id=$('#dlg').dataset.id;toggleOwn(id);update();openCookie(id,true);return}
@@ -474,7 +474,7 @@ document.addEventListener('touchend',()=>{if(!drag)return;const {sh,dy}=drag;dra
  if(dy>90)closeSheet();else sh.style.transform=''});
 addEventListener('scroll',()=>{const y=scrollY;if(mq.matches)$('.top').classList.toggle('hide',y>lastY&&y>70);lastY=y},{passive:true});
 loadURL();
-Promise.all([fetch('cookies.json').then(r=>r.json()),fetch('treasures.json').then(r=>r.json()),fetch('builds.json').then(r=>r.json()).catch(()=>null)]).then(([c,t,bd])=>{C=c;TR=t;BD=bd;render();
+Promise.all([fetch('cookies.json').then(r=>r.json()),fetch('treasures.json').then(r=>r.json()),fetch('builds.json').then(r=>r.json()).catch(()=>null),fetch('texts.json').then(r=>r.json()).catch(()=>({}))]).then(([c,t,bd,tx])=>{C=c;TR=t;BD=bd;C.forEach(i=>{const x=tx[i.id];if(x){i.sum=x.sum;i.lore=x.lore}});render();
   if(S.open){const i=C.find(x=>slug(x.n)===S.open);if(i)openCookie(i.id);else{S.open=null;saveURL()}}})
  .catch(()=>{$('#grid').innerHTML='<div class="empty">Не вдалося завантажити дані. Онови сторінку.</div>'});
 renderChrome();

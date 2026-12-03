@@ -27,12 +27,16 @@ test('every cookie has a unique link name', () => {
   expect(new Set(s).size).toBe(s.length);
 });
 
-test('overview shows the skill, full game text is folded when a summary exists', async ({ page }) => {
+test('overview shows the short summary first, the full game text folded', async ({ page }) => {
+  const texts = require('../texts.json');
   await open(page, '/?cookie=pure-vanilla');
   const dlg = page.locator('#dlg');
+  await expect(dlg.locator('.sum')).toHaveText(texts[pv.id].sum.uk);
   await expect(dlg).toContainText(pv.s);
-  const full = dlg.locator('details.full');
-  if (pv.sum) await expect(full).not.toHaveAttribute('open', ''); else await expect(full).toHaveAttribute('open', '');
+  await expect(dlg.locator('details.full')).not.toHaveAttribute('open', '');
+  await page.locator('.top [data-lang="en"]').evaluate((b) => b.click());
+  await page.locator('[data-dtab="ov"]').click();
+  await expect(dlg.locator('.sum')).toHaveText(texts[pv.id].sum.en);
 });
 
 test('build tab matches builds.json', async ({ page }) => {
