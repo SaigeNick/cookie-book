@@ -128,7 +128,7 @@ dialog::backdrop{background:rgb(20 10 5/.55)}
 .bar2 b{text-align:right}
 .tiers{display:grid;gap:6px;margin-top:6px}.tiers div{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .tiers span.k{font-weight:900;min-width:5.5em}
-.share{margin-left:6px}
+.dact{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}.dact .btn{min-height:40px;padding:6px 12px;font-size:14px}
 .x{position:absolute;right:12px;top:12px;width:44px;height:44px;border-radius:50%;border:2.5px solid var(--line);background:var(--card);font-size:22px;font-weight:900;cursor:pointer;box-shadow:0 2px 0 var(--line)}
 footer{max-width:1400px;margin:auto;padding:0 max(3vw,14px) 30px;font-size:13px;color:var(--soft)}
 footer a{color:inherit}
@@ -414,7 +414,7 @@ function openCookie(id,keepTab){const i=C.find(x=>x.id===id);if(!i)return;const 
  $('#dlg').innerHTML=`<button class="x" aria-label="${t.close}" id="dx">✕</button><div class="dh"><div class="pic" style="--rc:${RC[i.r]}">${pic(i)}</div><div><h2>${esc(i.n)}</h2><div class="facts">
  <span class="fact">${icon('r',i.r)||esc(lab('r',i.r))}</span><span class="fact">${icon('c',i.c)}${esc(lab('c',i.c))}</span><span class="fact">${icon('p',i.p,'pos')}${esc(lab('p',i.p))}</span>
  ${i.e.map(e=>`<span class="fact">${icon('e',e)}${esc(lab('e',e))}</span>`).join('')}</div>
- <p style="margin:10px 0 0"><button class="btn" id="downToggle" aria-pressed="${own}" style="${own?'background:var(--mint);color:#fff':''}">${own?'✓ '+t.have:t.addOwn}</button><button class="btn share" id="shareCookie">${t.share}</button></p></div></div>
+ <p class="dact"><button class="btn" id="downToggle" aria-pressed="${own}" style="${own?'background:var(--mint);color:#fff':''}">${own?'✓ '+t.have:t.addOwn}</button><button class="btn share" id="shareCookie">${t.share}</button></p></div></div>
  <div class="dtabs" role="tablist">${tabs.map(([k,l])=>`<button role="tab" data-dtab="${k}" aria-selected="${S.dtab===k}">${l}</button>`).join('')}</div>
  <div class="db" id="dbody" role="tabpanel">${S.dtab==='build'?buildTab(i):S.dtab==='lore'?loreTab(i):overviewTab(i)}</div>`;
  $('#dlg').dataset.id=i.id;S.open=slug(i.n);saveURL();if(!$('#dlg').open)$('#dlg').showModal()}
