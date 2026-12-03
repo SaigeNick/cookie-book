@@ -27,16 +27,33 @@ test('every cookie has a unique link name', () => {
   expect(new Set(s).size).toBe(s.length);
 });
 
-test('overview shows the short summary first, the full game text folded', async ({ page }) => {
+test('overview shows the skill description first, game text and all numbers folded', async ({ page }) => {
   const texts = require('../texts.json');
-  await open(page, '/?cookie=pure-vanilla');
+  const skills = require('../skills.json');
+  await open(page, '/?cookie=shadow-milk');
+  const sm = cookies.find((c) => c.n === 'Shadow Milk Cookie');
+  const k = texts[sm.id].sk;
   const dlg = page.locator('#dlg');
-  await expect(dlg.locator('.sum')).toHaveText(texts[pv.id].sum.uk);
-  await expect(dlg).toContainText(pv.s);
-  await expect(dlg.locator('details.full')).not.toHaveAttribute('open', '');
+  await expect(dlg.locator('.sk .skr')).toHaveText(k.uk.r);
+  await expect(dlg.locator('.sk .sks')).toHaveText(k.uk.s);
+  await expect(dlg.locator('.sk li')).toHaveText(k.uk.f);
+  await expect(dlg).toContainText('рівня скіла (100)');
+  await expect(dlg).toContainText(sm.s);
+  await expect(dlg.locator('details.full').first()).not.toHaveAttribute('open', '');
+  const st = dlg.locator('details.stats');
+  await expect(st).not.toHaveAttribute('open', '');
+  await st.locator('summary').click();
+  // a line straight from the game numbers is shown
+  const line = skills.c[sm.id].find((l) => l.startsWith('Grand Finale Area DMG'));
+  await expect(st).toContainText(line);
   await page.locator('.top [data-lang="en"]').evaluate((b) => b.click());
   await page.locator('[data-dtab="ov"]').click();
-  await expect(dlg.locator('.sum')).toHaveText(texts[pv.id].sum.en);
+  await expect(dlg.locator('.sk .skr')).toHaveText(k.en.r);
+});
+
+test('search finds cookies by words from the new descriptions', async ({ page }) => {
+  await open(page, '/?q=%D0%BB%D1%8F%D0%BB%D1%8C%D0%BA%D0%BE%D0%B2%D0%B0');
+  await expect(page.locator('.card', { hasText: 'Shadow Milk Cookie' })).toBeVisible();
 });
 
 test('build tab matches builds.json', async ({ page }) => {

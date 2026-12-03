@@ -90,18 +90,66 @@ test.describe('builds.json', () => {
 
 test.describe('texts.json', () => {
   const texts = require('../texts.json');
-  test('every cookie has a short skill summary in Ukrainian and English', () => {
+  const lang = ['uk', 'en'];
+  const all = (x) => [x.r, x.s].concat(x.f).join(' ');
+  test('every cookie has a skill description (role, skill, features) in Ukrainian and English', () => {
     const bad = [];
     for (const c of cookies) {
-      const s = texts[c.id] && texts[c.id].sum;
-      if (!s || !s.uk || !s.en) { bad.push(`${c.n}: missing`); continue; }
-      if (s.uk.length > 240 || s.en.length > 240) bad.push(`${c.n}: too long`);
-      if (/[а-яіїєґ]/i.test(s.en)) bad.push(`${c.n}: Cyrillic in English text`);
+      const k = texts[c.id] && texts[c.id].sk;
+      if (!k) { bad.push(`${c.n}: missing`); continue; }
+      for (const l of lang) {
+        const x = k[l];
+        if (!x || !x.r || !x.s || !Array.isArray(x.f)) { bad.push(`${c.n} ${l}: incomplete`); continue; }
+        if (x.r.length > 120) bad.push(`${c.n} ${l}: role line too long`);
+        if (all(x).length > 1100) bad.push(`${c.n} ${l}: too long`);
+      }
+      if (k.en && /[а-яіїєґ]/i.test(all(k.en))) bad.push(`${c.n}: Cyrillic in English text`);
+      if (k.uk && k.en && k.uk.f.length !== k.en.f.length) bad.push(`${c.n}: UA and EN have a different number of points`);
     }
     expect(bad).toEqual([]);
   });
-  test('summaries only belong to existing cookies', () => {
+  test('texts only belong to existing cookies', () => {
     const ids = new Set(cookies.map((c) => c.id));
     expect(Object.keys(texts).filter((k) => !ids.has(k))).toEqual([]);
+  });
+});
+
+test.describe('skills.json (numbers from game data)', () => {
+  const skills = require('../skills.json');
+  const texts = require('../texts.json');
+  // percentages written in a text, as numbers ("1,670.9%" -> 1670.9)
+  const pct = (t) => (t.match(/\d[\d,]*(?:\.\d+)?%/g) || []).map((x) => Number(x.slice(0, -1).replace(/,/g, '')));
+  test('every cookie has its in-game numbers at max skill level', () => {
+    expect(skills.lv).toBe(100);
+    const missing = cookies.filter((c) => !(skills.c[c.id] && skills.c[c.id].length));
+    expect(missing.map((c) => c.n)).toEqual([]);
+  });
+  test('no unresolved placeholders leaked into the numbers', () => {
+    const bad = [];
+    for (const [id, lines] of Object.entries(skills.c)) for (const l of lines) if (/[{}$]/.test(l)) bad.push(`${id}: ${l}`);
+    expect(bad).toEqual([]);
+  });
+  test('every percentage in a skill description exists in that cookie\'s game numbers', () => {
+    // Recounted independently: the description is written by hand, the numbers come from the game.
+    // If a game patch changes a number, this fails until the description is updated.
+    const bad = [];
+    for (const c of cookies) {
+      const have = new Set(pct((skills.c[c.id] || []).join(' ')).map((v) => v.toFixed(3)));
+      for (const l of ['uk', 'en']) {
+        const x = texts[c.id].sk[l];
+        for (const v of pct([x.r, x.s].concat(x.f).join(' '))) if (!have.has(v.toFixed(3))) bad.push(`${c.n} ${l}: ${v}%`);
+      }
+    }
+    expect(bad).toEqual([]);
+  });
+  test('Ukrainian and English descriptions use the same numbers', () => {
+    const bad = [];
+    for (const c of cookies) {
+      const k = texts[c.id].sk;
+      const a = pct([k.uk.r, k.uk.s].concat(k.uk.f).join(' ')).sort((x, y) => x - y);
+      const b = pct([k.en.r, k.en.s].concat(k.en.f).join(' ')).sort((x, y) => x - y);
+      if (JSON.stringify(a) !== JSON.stringify(b)) bad.push(c.n);
+    }
+    expect(bad).toEqual([]);
   });
 });

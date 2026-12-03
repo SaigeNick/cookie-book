@@ -115,6 +115,15 @@ dialog::backdrop{background:rgb(20 10 5/.55)}
 .dtabs button{flex:1;border:2.5px solid var(--line);border-radius:12px;background:var(--card);font-weight:700;min-height:44px;cursor:pointer;box-shadow:0 2px 0 var(--line)}
 .dtabs button[aria-selected=true]{background:var(--ink);color:var(--panel)}
 .sum{font-size:17px;line-height:1.45;margin:0 0 12px;padding:12px 14px;background:var(--card);border:2.5px solid var(--line);border-radius:14px}
+.sk{margin:0 0 12px;padding:12px 14px;background:var(--card);border:2.5px solid var(--line);border-radius:14px;line-height:1.45}
+.sk .skr{font-weight:800;font-size:17px;margin:0 0 6px}
+.sk .sks{margin:0 0 6px;font-size:15.5px}
+.sk ul{margin:0;padding-left:20px;font-size:15px}
+.sk li{margin:4px 0}
+.sk .note{margin:8px 0 0}
+.stl{list-style:none;padding:0;margin:6px 0 0;font-size:13.5px;line-height:1.4}
+.stl li{padding:3px 0;border-bottom:1px dashed var(--line)}
+.stl li.h{font-weight:800;border:0;padding-top:10px}
 .full{margin:12px 0;border:2px dashed var(--line);border-radius:12px;padding:8px 12px}
 .full summary{cursor:pointer;font-weight:700;min-height:32px;display:flex;align-items:center}
 .full p{font-size:14.5px}
@@ -229,7 +238,7 @@ footer a{color:inherit}
 {
 const T={uk:{c:'Печивки',t:'Скарби',search:'Пошук: назва, стихія, ефект…',filters:'Фільтри',reset:'Скинути все',clear:'скинути',
  rarity:'Рідкість',cls:'Клас',pos:'Позиція',el:'Стихія',tags:'Що вміє скіл',ttype:'Тип',teff:'Ефект',all:'усі обрані',any:'будь-який',
- own:'Колекція',ownAll:'Усі',ownHave:'Є в мене',ownMiss:'Нема',sortR:'Від найрідкісніших',sortRa:'Від звичайних',sortN:'За назвою',sortD:'Спершу нові',sortO:'Спершу старі',sortP:'За позицією (передні → задні)',sortC:'За класом',sortE:'За стихією',sortCd:'За перезарядкою (швидші спершу)',sortT:'Спершу активні',menu:'Меню',lang:'Мова',tOv:'Огляд',tBuild:'Білд',tLore:'Лор',fullDesc:'Повний опис з гри',share:'Поділитися',linkCopied:'Посилання скопійовано',noBuild:'Для цієї печивки гра не дає рекомендацій щодо налаштувань.',noStats:'Гра ще не зібрала статистику для цієї печивки, тому показуємо лише базові рекомендації.',mode:'Режим',topSet:'Топінги',tart:'Тарт',subs:'Бонусні ефекти топінгів',subsNote:'скільки гравців обирає',bea:'Бісквіт (Beascuit)',tier1:'Найкраще',tier2:'Альтернатива',bsrc:d=>`Рекомендації та статистика з самої гри (Setting Guide).${d?` Дані гри від ${d}.`:''}`,loreSoon:'Короткий переказ лору ще готується.',loreWiki:'Читати лор на вікі',myColl:'Моя колекція',about:'Про сайт',sortH:'Сортування',
+ own:'Колекція',ownAll:'Усі',ownHave:'Є в мене',ownMiss:'Нема',sortR:'Від найрідкісніших',sortRa:'Від звичайних',sortN:'За назвою',sortD:'Спершу нові',sortO:'Спершу старі',sortP:'За позицією (передні → задні)',sortC:'За класом',sortE:'За стихією',sortCd:'За перезарядкою (швидші спершу)',sortT:'Спершу активні',menu:'Меню',lang:'Мова',tOv:'Огляд',tBuild:'Білд',tLore:'Лор',fullDesc:'Повний опис з гри',allStats:'Усі цифри з гри (рівень скіла 100)',skNote:'Цифри — для максимального рівня скіла (100), з даних гри. Опис — наш переказ.',statsNote:'Англійською, як у самій грі.',share:'Поділитися',linkCopied:'Посилання скопійовано',noBuild:'Для цієї печивки гра не дає рекомендацій щодо налаштувань.',noStats:'Гра ще не зібрала статистику для цієї печивки, тому показуємо лише базові рекомендації.',mode:'Режим',topSet:'Топінги',tart:'Тарт',subs:'Бонусні ефекти топінгів',subsNote:'скільки гравців обирає',bea:'Бісквіт (Beascuit)',tier1:'Найкраще',tier2:'Альтернатива',bsrc:d=>`Рекомендації та статистика з самої гри (Setting Guide).${d?` Дані гри від ${d}.`:''}`,loreSoon:'Короткий переказ лору ще готується.',loreWiki:'Читати лор на вікі',myColl:'Моя колекція',about:'Про сайт',sortH:'Сортування',
  found:n=>n+' '+pl(n,['печивка','печивки','печивок']),foundT:n=>n+' '+pl(n,['скарб','скарби','скарбів']),
  none:'Нічого не знайшлося. Спробуй прибрати якийсь фільтр.',mark:'Позначити показані',unmark:'Зняти з показаних',copy:'Скопіювати код',imp:'Імпортувати',
  collNote:'Зберігається тільки в цьому браузері. Щоб перенести на інший пристрій, скопіюй код і встав його там.',impPh:'Встав код колекції',
@@ -239,7 +248,7 @@ const T={uk:{c:'Печивки',t:'Скарби',search:'Пошук: назва,
  close:'Закрити',show:'Показати'},
 en:{c:'Cookies',t:'Treasures',search:'Search: name, element, effect…',filters:'Filters',reset:'Reset all',clear:'clear',
  rarity:'Rarity',cls:'Type',pos:'Position',el:'Element',tags:'Skill effects',ttype:'Kind',teff:'Effect',all:'match all',any:'match any',
- own:'Collection',ownAll:'All',ownHave:'Owned',ownMiss:'Missing',sortR:'Rarest first',sortRa:'Common first',sortN:'By name',sortD:'Newest first',sortO:'Oldest first',sortP:'By position (front → rear)',sortC:'By type',sortE:'By element',sortCd:'By cooldown (shortest first)',sortT:'Active first',menu:'Menu',lang:'Language',tOv:'Overview',tBuild:'Build',tLore:'Lore',fullDesc:'Full in-game description',share:'Share',linkCopied:'Link copied',noBuild:'The game gives no setting tips for this cookie.',noStats:'The game has no usage statistics for this cookie yet, so only the basic tips are shown.',mode:'Mode',topSet:'Toppings',tart:'Tart',subs:'Topping bonus effects',subsNote:'share of players who pick it',bea:'Beascuit',tier1:'Best',tier2:'Alternative',bsrc:d=>`Tips and statistics from the game itself (Setting Guide).${d?` Game data from ${d}.`:''}`,loreSoon:'A short lore summary is on its way.',loreWiki:'Read the lore on the wiki',myColl:'My collection',about:'About',sortH:'Sort',
+ own:'Collection',ownAll:'All',ownHave:'Owned',ownMiss:'Missing',sortR:'Rarest first',sortRa:'Common first',sortN:'By name',sortD:'Newest first',sortO:'Oldest first',sortP:'By position (front → rear)',sortC:'By type',sortE:'By element',sortCd:'By cooldown (shortest first)',sortT:'Active first',menu:'Menu',lang:'Language',tOv:'Overview',tBuild:'Build',tLore:'Lore',fullDesc:'Full in-game description',allStats:'All in-game numbers (skill level 100)',skNote:'Numbers are for max skill level (100), taken from game data. The description is our own summary.',statsNote:'',share:'Share',linkCopied:'Link copied',noBuild:'The game gives no setting tips for this cookie.',noStats:'The game has no usage statistics for this cookie yet, so only the basic tips are shown.',mode:'Mode',topSet:'Toppings',tart:'Tart',subs:'Topping bonus effects',subsNote:'share of players who pick it',bea:'Beascuit',tier1:'Best',tier2:'Alternative',bsrc:d=>`Tips and statistics from the game itself (Setting Guide).${d?` Game data from ${d}.`:''}`,loreSoon:'A short lore summary is on its way.',loreWiki:'Read the lore on the wiki',myColl:'My collection',about:'About',sortH:'Sort',
  found:n=>n+(n==1?' cookie':' cookies'),foundT:n=>n+(n==1?' treasure':' treasures'),
  none:'Nothing matches. Try removing a filter.',mark:'Mark shown as owned',unmark:'Unmark shown',copy:'Copy code',imp:'Import',
  collNote:'Saved only in this browser. To move it to another device, copy the code and paste it there.',impPh:'Paste a collection code',
@@ -301,7 +310,7 @@ function lab(g,v){const uk=S.lang==='uk';
 function vals(it,g){const v=it[g];return Array.isArray(v)?v:v==null?[]:[v]}
 function searchText(it){
  if(it._s)return it._s;
- const parts=[it.n,it.s||'',it.d||'',it.sum?it.sum.uk+' '+it.sum.en:''];
+ const k=it.sk,f=x=>x?[x.r,x.s].concat(x.f).join(' '):'';const parts=[it.n,it.s||'',it.d||'',k?f(k.uk)+' '+f(k.en):''];
  for(const[g]of G[S.tab==='c'&&it.p?'c':'t'])for(const v of vals(it,g)){parts.push(v);if(L[g]&&L[g][v])parts.push(L[g][v]);
   if(g==='t'){const m=(it.p?L.t:L.tt)[v];if(m)parts.push(m[0],m[1])}if(g==='e'&&ALIAS[v])parts.push(ALIAS[v])}
  return it._s=parts.join(' ').toLowerCase()}
@@ -402,11 +411,12 @@ function buildTab(i){const t=tr(),b=BD&&BD.b[i.id];if(!b)return `<p>${t.noBuild}
  <h3>${t.bea}</h3><div class="brow"><span class="bitem">${wimg(BEAIMG[i.c])}<span class="tiers"><div><span class="k">${t.tier1}</span>${b.t1.map(k=>`<span class="fact">${esc(bon(k))}</span>`).join('')}</div>
  <div><span class="k">${t.tier2}</span>${b.t2.map(k=>`<span class="fact">${esc(bon(k))}</span>`).join('')}</div></span></span></div>
  <p class="note" style="margin-top:12px">${t.bsrc(BD.src&&BD.src.date)}</p>`}
-function overviewTab(i){const t=tr(),sum=i.sum&&(i.sum[S.lang==='uk'?'uk':'en']||i.sum.en);
- return `${sum?`<p class="sum">${esc(sum)}</p>`:''}
+function overviewTab(i){const t=tr(),sk=i.sk&&(i.sk[S.lang==='uk'?'uk':'en']||i.sk.en),sum=sk;
+ return `${sk?`<div class="sk"><p class="skr">${esc(sk.r)}</p><p class="sks">${esc(sk.s)}</p>${sk.f.length?`<ul>${sk.f.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}<p class="note">${t.skNote}</p></div>`:''}
  ${i.t.length?`<div class="facts">${i.t.slice().sort((a,b)=>TAGORD.indexOf(a)-TAGORD.indexOf(b)).map(x=>`<button class="fact" data-tagjump="${x}" style="cursor:pointer">${icon('t',x)}${esc(lab('t',x))}</button>`).join('')}</div>`:''}
  <h3>${t.skill}: ${esc(i.s)}</h3><p class="note">${t.cd}: ${i.cd} ${t.sec}. ${t.rel}: ${esc(i.rel)}</p>
- <details class="full" ${sum?'':'open'}><summary>${t.fullDesc}</summary><p>${esc(i.d)}</p>${t.enNote?`<p class="note">${t.enNote}</p>`:''}</details>`}
+ <details class="full" ${sum?'':'open'}><summary>${t.fullDesc}</summary><p>${esc(i.d)}</p>${t.enNote?`<p class="note">${t.enNote}</p>`:''}</details>
+ ${i.st&&i.st.length?`<details class="full stats"><summary>${t.allStats}</summary>${t.statsNote?`<p class="note">${t.statsNote}</p>`:''}<ul class="stl">${i.st.filter(Boolean).map(l=>(/:/.test(l)||l.length>44||/\d/.test(l))?`<li>${esc(l.replace(/^- ?/,''))}</li>`:`<li class="h">${esc(l)}</li>`).join('')}</ul></details>`:''}`}
 function loreTab(i){const t=tr(),l=i.lore&&(i.lore[S.lang==='uk'?'uk':'en']||i.lore.en);
  return `${l?`<p class="sum">${esc(l)}</p>`:`<p>${t.loreSoon}</p>`}<p><a href="https://cookierunkingdom.fandom.com/wiki/${encodeURIComponent(i.n.replace(/ /g,'_'))}" target="_blank" rel="noopener">${t.loreWiki}</a></p>`}
 function openCookie(id,keepTab){const i=C.find(x=>x.id===id);if(!i)return;const t=tr(),own=S.owned.has(i.id);if(!keepTab)S.dtab='ov';
@@ -474,7 +484,7 @@ document.addEventListener('touchend',()=>{if(!drag)return;const {sh,dy}=drag;dra
  if(dy>90)closeSheet();else sh.style.transform=''});
 addEventListener('scroll',()=>{const y=scrollY;if(mq.matches)$('.top').classList.toggle('hide',y>lastY&&y>70);lastY=y},{passive:true});
 loadURL();
-Promise.all([fetch('cookies.json').then(r=>r.json()),fetch('treasures.json').then(r=>r.json()),fetch('builds.json').then(r=>r.json()).catch(()=>null),fetch('texts.json').then(r=>r.json()).catch(()=>({}))]).then(([c,t,bd,tx])=>{C=c;TR=t;BD=bd;C.forEach(i=>{const x=tx[i.id];if(x){i.sum=x.sum;i.lore=x.lore}});render();
+Promise.all([fetch('cookies.json').then(r=>r.json()),fetch('treasures.json').then(r=>r.json()),fetch('builds.json').then(r=>r.json()).catch(()=>null),fetch('texts.json').then(r=>r.json()).catch(()=>({})),fetch('skills.json').then(r=>r.json()).catch(()=>({c:{}}))]).then(([c,t,bd,tx,sk])=>{C=c;TR=t;BD=bd;C.forEach(i=>{const x=tx[i.id];if(x){i.sk=x.sk;i.lore=x.lore}i.st=sk.c&&sk.c[i.id]});render();
   if(S.open){const i=C.find(x=>slug(x.n)===S.open);if(i)openCookie(i.id);else{S.open=null;saveURL()}}})
  .catch(()=>{$('#grid').innerHTML='<div class="empty">Не вдалося завантажити дані. Онови сторінку.</div>'});
 renderChrome();

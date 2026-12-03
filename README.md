@@ -4,6 +4,8 @@ Fan-made catalog of CookieRun: Kingdom cookies and treasures with proper filters
 
 - Static site: `index.html` + `cookies.json` + `treasures.json`, no build step.
 - Cookie data comes from game data (version 7.11) cross-checked with the [CookieRun: Kingdom Wiki](https://cookierunkingdom.fandom.com); skill-effect tags combine wiki categories with manual review.
+- `skills.json` — every cookie's in-game skill numbers at max skill level (100), resolved from the game's own stat templates by `scripts/update_skills.py` (refreshed weekly with `builds.json`).
+- `texts.json` — hand-written UA/EN skill descriptions; every percentage in them is checked against `skills.json` by the tests.
 - Images are loaded from the CookieRun: Kingdom Wiki.
 - Your collection is stored only in your browser (localStorage).
 
