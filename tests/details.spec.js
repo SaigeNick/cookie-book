@@ -34,6 +34,9 @@ test('overview shows the skill description first, game text and all numbers fold
   const sm = cookies.find((c) => c.n === 'Shadow Milk Cookie');
   const k = texts[sm.id].sk;
   const dlg = page.locator('#dlg');
+  // the plain description comes first, before the detailed one with numbers
+  await expect(dlg.locator('#dbody > *').first()).toHaveText(texts[sm.id].about.uk);
+  await expect(dlg.locator('#dbody > .about + .sk')).toBeVisible();
   await expect(dlg.locator('.sk .skr')).toHaveText(k.uk.r);
   await expect(dlg.locator('.sk .sks')).toHaveText(k.uk.s);
   await expect(dlg.locator('.sk li')).toHaveText(k.uk.f);
@@ -49,6 +52,7 @@ test('overview shows the skill description first, game text and all numbers fold
   await page.locator('.top [data-lang="en"]').evaluate((b) => b.click());
   await page.locator('[data-dtab="ov"]').click();
   await expect(dlg.locator('.sk .skr')).toHaveText(k.en.r);
+  await expect(dlg.locator('.about')).toHaveText(texts[sm.id].about.en);
 });
 
 test('search finds cookies by words from the new descriptions', async ({ page }) => {

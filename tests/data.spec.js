@@ -108,6 +108,20 @@ test.describe('texts.json', () => {
     }
     expect(bad).toEqual([]);
   });
+  test('every cookie has a short plain description (2-3 sentences, no numbers) in Ukrainian and English', () => {
+    const bad = [];
+    for (const c of cookies) {
+      const a = texts[c.id] && texts[c.id].about;
+      if (!a || !a.uk || !a.en) { bad.push(`${c.n}: missing`); continue; }
+      for (const l of lang) {
+        const n = (a[l].match(/[.!?](?=\s|$)/g) || []).length;
+        if (n < 2 || n > 3) bad.push(`${c.n} ${l}: ${n} sentences`);
+        if (/\d/.test(a[l])) bad.push(`${c.n} ${l}: has numbers`);
+      }
+      if (/[а-яіїєґ]/i.test(a.en)) bad.push(`${c.n}: Cyrillic in English text`);
+    }
+    expect(bad).toEqual([]);
+  });
   test('texts only belong to existing cookies', () => {
     const ids = new Set(cookies.map((c) => c.id));
     expect(Object.keys(texts).filter((k) => !ids.has(k))).toEqual([]);
